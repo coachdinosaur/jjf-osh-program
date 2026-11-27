@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJF Frozen Foods — Official DOLE DO 252-25 OSH Program Builder (19-Item Template)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f6fc',
+              100: '#deecf9',
+              200: '#c0dcf4',
+              600: '#1660a0',
+              700: '#0f4c81',
+              800: '#0b2e4e',
+              900: '#071f36',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Official DOLE DO 252-25 Document Styling (Live Preview & Print) */
+    .dole-doc {
+      font-family: Arial, 'Inter', sans-serif;
+      color: #0f172a;
+      line-height: 1.48;
+      font-size: 12.5px;
+    }
+    .dole-doc .doc-header {
+      text-align: center;
+      border-bottom: 3px solid #0b2e4e;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .dole-doc .doc-header h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b2e4e;
+      margin: 0;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .dole-doc .doc-header .doc-company {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f4c81;
+      margin-top: 4px;
+    }
+    .dole-doc .doc-header .doc-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .dole-doc h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background-color: #0b2e4e;
+      padding: 6px 10px;
+      margin: 16px 0 8px 0;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .dole-doc h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f4c81;
+      margin: 10px 0 5px 0;
+    }
+    .dole-doc p {
+      margin: 0 0 8px 0;
+    }
+    .dole-doc table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px 0;
+      font-size: 11.5px;
+    }
+    .dole-doc th {
+      background-color: #e8f1f8;
+      color: #0b2e4e;
+      font-weight: 700;
+      text-align: left;
+      padding: 5px 7px;
+      border: 1px solid #94a3b8;
+    }
+    .dole-doc td {
+      padding: 5px 7px;
+      border: 1px solid #94a3b8;
+      vertical-align: top;
+    }
+    .dole-doc .box-policy {
+      border: 1px solid #94a3b8;
+      background-color: #f8fafc;
+      padding: 10px 12px;
+      margin: 6px 0 10px 0;
+    }
+    .dole-doc .badge-high {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      display: inline-block;
+    }
+    .dole-doc .badge-med {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      display: inline-block;
+    }
+    .dole-doc .badge-low {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      display: inline-block;
+    }
+
+    /* Print Area: hidden on screen, sole content on Print / Save PDF */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #appShell,
+      #hiracModal,
+      #confirmModal,
+      #toastContainer {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+      }
+      .dole-doc h2,
+      .dole-doc th,
+      .dole-doc .box-policy,
+      .dole-doc .badge-high,
+      .dole-doc .badge-med,
+      .dole-doc .badge-low {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .dole-doc h2 {
+        page-break-after: avoid;
+      }
+      .dole-doc tr,
+      .dole-doc .avoid-break {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+
+  <!-- ==================== DEDICATED PRINT / PDF AREA ==================== -->
+  <div id="printArea" class="dole-doc"></div>
+
+  <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
+  <div id="appShell" class="min-h-screen flex flex-col">
+
+    <!-- TOP ACTION BAR -->
+    <header class="bg-gradient-to-r from-navy-800 to-navy-700 text-white shadow-md sticky top-0 z-30 border-b border-navy-900">
+      <div class="max-w-[1680px] mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <!-- Brand Title -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+                  JJF FROZEN FOODS — OFFICIAL DOLE DO 252-25 OSH PROGRAM BUILDER
+                </h1>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+                  19-Item Official Template
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-sky-100/90 mt-0.5">
+                RA 11058 (Revised IRR — DOLE DO 252, Series of 2025) &nbsp;|&nbsp; NMIS Cold Storage Operations
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Action Buttons -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="btnTogglePreview" onclick="cycleLayoutMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition cursor-pointer">
+              <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              <span id="layoutModeLabel">Split View</span>
+            </button>
+
+            <button onclick="exportWordDoc()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-400 hover:bg-sky-300 text-navy-900 shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Export Word (.doc)
+            </button>
+
+            <button onclick="printPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-navy-900 shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print / Save PDF
+            </button>
+
+            <button onclick="saveJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+              Save JSON
+            </button>
+
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+              Load JSON
+              <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" onchange="loadJSON(event)" />
+            </label>
+
+            <button onclick="confirmReset()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-red-600/85 hover:bg-red-600 text-white border border-red-400/40 transition cursor-pointer">
+              Reset Default
+            </button>
+          </div>
+        </div>
+
+        <!-- Compliance Readiness Bar -->
+        <div class="mt-2.5 pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-semibold text-sky-100">DOLE Compliance Readiness:</span>
+            <div class="w-36 sm:w-52 h-2.5 bg-navy-900 rounded-full overflow-hidden border border-white/20">
+              <div id="readinessBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="readinessText" class="text-xs font-extrabold text-emerald-300">0 / 21 sections ready (0%)</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px]">
+            <span id="headerStatPill" class="px-2.5 py-0.5 rounded-full bg-navy-900/70 border border-white/15 text-sky-100 font-semibold"></span>
+            <span id="saveIndicator" class="inline-flex items-center gap-1.5 text-sky-100">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Auto-saved locally
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- WORKSPACE BODY -->
+    <div class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-4">
+
+      <!-- Mobile Horizontal Section Scroller -->
+      <div id="mobileNavBar" class="lg:hidden mb-4 overflow-x-auto pb-1.5">
+        <div id="mobileNavList" class="flex items-center gap-1.5 min-w-max"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT SIDEBAR: COMPANY PROFILE + ALL 19 OFFICIAL DOLE ITEMS + SIGNATORIES -->
+        <aside id="sidebarColumn" class="hidden lg:block lg:col-span-3 xl:col-span-3 sticky top-32">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col max-h-[calc(100vh-9.5rem)]">
+            <div class="px-4 py-3 bg-navy-800 text-white flex items-center justify-between flex-shrink-0">
+              <span class="text-xs font-extrabold uppercase tracking-wider">DOLE DO 252-25 Outline</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/15 text-sky-100">19 Items</span>
+            </div>
+            <nav id="desktopNavList" class="p-2 space-y-0.5 overflow-y-auto custom-scroll flex-1"></nav>
+          </div>
+        </aside>
+
+        <!-- CENTER PANEL: EDITABLE SECTION FORM -->
+        <section id="editorColumn" class="col-span-1 lg:col-span-9 xl:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Active Section Header -->
+            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <span id="stepBadge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-navy-700 bg-navy-50 border border-navy-200 px-2.5 py-0.5 rounded-full">
+                  Company Profile
+                </span>
+                <h2 id="sectionHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1 leading-snug">
+                  Company Profile &amp; DOLE Statutory Classifier
+                </h2>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button id="btnPrevTop" onclick="stepSection(-1)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+                  &larr; Prev
+                </button>
+                <button id="btnNextTop" onclick="stepSection(1)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-700 hover:bg-navy-800 text-white transition cursor-pointer">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Fields Area -->
+            <div id="formContainer" class="p-5 sm:p-6 space-y-5"></div>
+
+            <!-- Bottom Section Navigation -->
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+              <button id="btnPrevBot" onclick="stepSection(-1)" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+                &larr; Previous
+              </button>
+              <button id="btnNextBot" onclick="stepSection(1)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-700 hover:bg-navy-800 text-white transition cursor-pointer">
+                Next Section &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: LIVE OFFICIAL DOLE DOCUMENT PREVIEW -->
+        <section id="previewColumn" class="hidden xl:block xl:col-span-4 sticky top-32">
+          <div id="previewCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col max-h-[calc(100vh-9.5rem)]">
+            <div class="px-4 py-3 bg-slate-800 text-white flex items-center justify-between gap-2 flex-shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-bold uppercase tracking-wide">Live Official Document Preview</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="exportWordDoc()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 hover:bg-sky-300 text-navy-900 transition cursor-pointer">
+                  Word (.doc)
+                </button>
+                <button onclick="printPDF()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+                  Print / PDF
+                </button>
+              </div>
+            </div>
+            <div id="livePreviewContainer" class="p-6 sm:p-8 overflow-y-auto custom-scroll bg-white dole-doc"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-3 mt-6">
+      <div class="max-w-[1680px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p><strong>JJF Frozen Foods</strong> &bull; Official 19-Item DOLE DO 252-25 OSH Program Builder (RA 11058 &amp; NMIS Aligned)</p>
+        <p>Auto-saved in browser storage. Export to <strong>Word (.doc)</strong> or <strong>PDF</strong> for official signing and DOLE submission.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== HIRAC ADD / EDIT MODAL ==================== -->
+  <div id="hiracModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl my-auto overflow-hidden">
+      <div class="px-6 py-4 bg-navy-800 text-white flex items-center justify-between">
+        <h3 id="hiracModalTitle" class="text-base font-bold">Edit HIRAC Item</h3>
+        <button onclick="closeHiracModal()" class="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 cursor-pointer">&times;</button>
+      </div>
+      <form id="hiracForm" onsubmit="saveHiracModal(event)" class="p-5 sm:p-6 space-y-3.5 max-h-[82vh] overflow-y-auto custom-scroll">
+        <input type="hidden" id="hmId" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Category *</label>
+            <select id="hmCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="Safety">Safety</option>
+              <option value="Health">Health</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Area / Activity *</label>
+            <input type="text" id="hmArea" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Identified Hazard *</label>
+          <textarea id="hmHazard" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Possible Effects *</label>
+          <textarea id="hmEffects" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Probability (1–3)</label>
+            <select id="hmProb" onchange="updateHiracModalRisk()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="1">1 — Unlikely</option>
+              <option value="2">2 — Possible</option>
+              <option value="3">3 — Likely</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Severity (1–3)</label>
+            <select id="hmSev" onchange="updateHiracModalRisk()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="1">1 — Minor</option>
+              <option value="2">2 — Moderate</option>
+              <option value="3">3 — Severe</option>
+            </select>
+          </div>
+          <div class="text-center">
+            <span class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Auto-Calculated Risk</span>
+            <span id="hmRiskPreview" class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold border">Score 4 &bull; MEDIUM</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Engineering Controls</label>
+          <textarea id="hmEng" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Administrative Controls</label>
+          <textarea id="hmAdmin" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">PPE</label>
+            <input type="text" id="hmPpe" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Due Date</label>
+            <input type="text" id="hmDue" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" onclick="closeHiracModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-navy-700 hover:bg-navy-800 text-white cursor-pointer">Save Hazard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirmMsg" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, 21 NAVIGATION STEPS (PROFILE + 19 DOLE ITEMS + SIGNATORIES)
+    // =========================================================================
+    const STORAGE_KEY = 'jjf_dole_do252_osh_program_v1';
+
+    const STEPS = [
+      { id: 0, code: '0', short: 'Company Profile', title: 'Company Profile & DOLE DO 252-25 Classifier' },
+      { id: 1, code: '1', short: 'Company Commitment', title: '1. Company Commitment to Comply with OSH Requirements' },
+      { id: 2, code: '2', short: 'General S&H (HIRAC)', title: '2. General Safety and Health Programs (HIRAC, Med Surveillance & EMS)' },
+      { id: 3, code: '3', short: 'Drug-Free & Mental Health', title: '3. Promotion of Drug-Free Workplace, Mental Health Services, and Healthy Lifestyle' },
+      { id: 4, code: '4', short: 'HIV-AIDS, TB & Hep B', title: '4. Prevention and Control of HIV-AIDS, Tuberculosis, and Hepatitis B' },
+      { id: 5, code: '5', short: 'OSH Committee', title: '5. Composition and Duties of the Occupational Safety and Health (OSH) Committee' },
+      { id: 6, code: '6', short: 'OSH Personnel & Clinic', title: '6. OSH Personnel and Facilities' },
+      { id: 7, code: '7', short: 'Training & Work Permits', title: '7. Safety and Health Promotion, Training, and Education' },
+      { id: 8, code: '8', short: 'Toolbox Meetings & JSA', title: '8. Toolbox / Safety Meetings and Job Safety Analysis (JSA)' },
+      { id: 9, code: '9', short: 'Incident Investigation', title: '9. Accident / Incident / Illness Investigation, Recording, and Reporting' },
+      { id: 10, code: '10', short: 'PPE Matrix', title: '10. Personal Protective Equipment (PPE)' },
+      { id: 11, code: '11', short: 'Safety Signages', title: '11. Safety Signages' },
+      { id: 12, code: '12', short: 'Dust, Lifting & Systems', title: '12. Dust Control and Management, Temporary Structures, Lifting, and Operation of Electrical, Mechanical & Communications Systems' },
+      { id: 13, code: '13', short: 'Welfare Facilities', title: '13. Welfare Facilities' },
+      { id: 14, code: '14', short: 'Emergency & Disaster Plan', title: '14. Emergency and Disaster Preparedness and Response Plan' },
+      { id: 15, code: '15', short: 'Solid Waste Management', title: '15. Solid Waste Management System' },
+      { id: 16, code: '16', short: 'DOLE Reportorial Req.', title: '16. Compliance with Reportorial Government Requirements (Refer to Item 9.0)' },
+      { id: 17, code: '17', short: 'Hazard Control Summary', title: '17. Control and Management of Hazards (Refer to Item 2 — HIRAC)' },
+      { id: 18, code: '18', short: 'Prohibited Acts & Penalties', title: '18. Prohibited Acts and Penalties for Violations' },
+      { id: 19, code: '19', short: 'Annual OSH Cost / Budget', title: '19. Cost of Implementing Company OSH Program' },
+      { id: 20, code: '✓', short: 'Official Signatories', title: 'Official Signatories & Program Adoption' },
+    ];
+
+    function getTodayISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getDefaultData() {
+      const today = getTodayISO();
+      return {
+        profile: {
+          companyName: 'JJF Frozen Foods',
+          address: '',
+          contactNumber: '',
+          email: '',
+          natureOfBusiness: 'Cold Storage & Frozen Meat Receiving/Dispatch Operations (NMIS Accredited Cold Storage)',
+          riskClassification: 'High-Risk Establishment',
+          riskJustification: 'Cold Rooms R1–R3 at -18°C, Pressurized Refrigerant Systems, Forklift Operations, Heavy Manual Handling',
+          maleRegular: 10,
+          femaleRegular: 6,
+          contractors: 4,
+          datePrepared: today,
+          effectivityDate: today,
+        },
+        sec1: {
+          policyText:
+            'I, the undersigned Owner / General Manager of JJF Frozen Foods, do hereby commit to comply with the requirements of Republic Act No. 11058 (An Act Strengthening Compliance with Occupational Safety and Health Standards and Providing Penalties for Violations Thereof) and its Revised Implementing Rules and Regulations under DOLE Department Order No. 252, Series of 2025 (DO 252-25), as well as National Meat Inspection Service (NMIS) food safety and hygiene standards.\n\nJJF Frozen Foods commits to provide a safe, healthy, and hazard-free workplace for all regular, probationary, and contractor personnel, and expressly affirms the four (4) statutory Workers\' Rights:\n1. Right to Know — All workers shall be informed of all workplace hazards (extreme cold at -18°C, ammonia/refrigerant systems, forklift traffic, heavy lifting), HIRAC controls, and Safety Data Sheets (SDS).\n2. Right to Refuse Unsafe Work — Workers have the right to refuse work without threat or reprisal if an imminent danger situation exists (such as refrigerant leak, faulty freezer panic bar, or unsafe dock edge).\n3. Right to Report Accidents — Workers have the right to report accidents, dangerous occurrences, near-misses, and hazards to the Safety Officer, employer, or DOLE.\n4. Right to Personal Protective Equipment (PPE) — JJF Frozen Foods shall provide all required thermal suits, freezer grip gloves, slip-resistant steel-toe footwear, high-visibility vests, and task-specific PPE completely FREE OF CHARGE to all workers.',
+          signatoryName: '',
+          signatoryTitle: 'Owner / General Manager',
+        },
+        sec2: {
+          hirac: [
+            // --- SAFETY HAZARDS (6) ---
+            {
+              id: 's1',
+              category: 'Safety',
+              area: 'Ante Room / Dock / R1–R3',
+              hazard: 'Slippery floors (condensation, damp mopping, frozen drips)',
+              effects: 'Slips, trips, falls, fractures, forklift skids',
+              prob: 3,
+              sev: 2,
+              engineering: 'Absorbent doorway mats, non-slip strips, intact PVC strip curtains',
+              admin: 'Dry-mop ante room immediately; dry-scrape frost inside R1–R3 (no wet mopping)',
+              ppe: 'Slip-resistant safety boots',
+              dueDate: 'Within 1 week',
+            },
+            {
+              id: 's2',
+              category: 'Safety',
+              area: 'Ante Room / Dock / Yard',
+              hazard: 'Forklift & delivery truck movement (fog, curtain blind spots, dock edge)',
+              effects: 'Collisions, struck-by/crush injuries, forklift dock fall-off',
+              prob: 2,
+              sev: 3,
+              engineering: 'Painted pedestrian/forklift lanes, convex mirrors, wheel chocks',
+              admin: 'Sound horn at PVC curtains, driver key-drop rule, certified operators only',
+              ppe: 'High-visibility vest, steel-toe safety shoes',
+              dueDate: 'Within 2–4 weeks',
+            },
+            {
+              id: 's3',
+              category: 'Safety',
+              area: 'Cold Rooms (R1–R3)',
+              hazard: 'Freezer room entrapment (heavy insulated doors at -18°C)',
+              effects: 'Severe hypothermia, frostbite, fatality',
+              prob: 1,
+              sev: 3,
+              engineering: 'Glow-in-the-dark interior panic release bar, audible entrapment alarm',
+              admin: 'Daily alarm/latch check, buddy system or R1–R3 entry/exit log',
+              ppe: 'Thermal suit, insulated gloves',
+              dueDate: 'Within 1 week',
+            },
+            {
+              id: 's4',
+              category: 'Safety',
+              area: 'Cold Rooms / Dock',
+              hazard: 'Unstable or over-stacked meat pallets',
+              effects: 'Falling 20–25 kg cartons, head or crush injuries',
+              prob: 2,
+              sev: 2,
+              engineering: 'Intact HDPE pallets, rack stoppers/guards',
+              admin: 'Cap stacking heights, wrap pallets tightly, remove damaged pallets immediately',
+              ppe: 'Steel-toe safety shoes',
+              dueDate: 'Within 2 weeks',
+            },
+            {
+              id: 's5',
+              category: 'Safety',
+              area: 'Whole Facility',
+              hazard: 'Electrical moisture exposure & fire/exit obstruction risks',
+              effects: 'Electrocution, electrical fire, trapped staff during fire',
+              prob: 2,
+              sev: 3,
+              engineering: 'Moisture-sealed cold-room wiring, fire extinguishers, clear exit signs',
+              admin: 'Maintain safe office power-strip loads, keep emergency exits clear of stored boxes, and conduct routine inspections',
+              ppe: 'Insulated tools/gloves (for maintenance)',
+              dueDate: 'Within 2–4 weeks',
+            },
+            {
+              id: 's6',
+              category: 'Safety',
+              area: 'Office / Dock Interface',
+              hazard: 'Unseparated office-to-dock traffic & unverified visitors',
+              effects: 'Pedestrian-forklift collision, unauthorized yard entry',
+              prob: 2,
+              sev: 2,
+              engineering: 'Driver pass-through window, physical walkway barrier',
+              admin: 'Keep drivers out of forklift lanes, require visible company ID checks at dock',
+              ppe: 'Clip-on/breakaway ID, high-vis vest & closed-toe shoes on dock',
+              dueDate: 'Within 30 days',
+            },
+            // --- HEALTH HAZARDS (7) ---
+            {
+              id: 'h1',
+              category: 'Health',
+              area: 'Cold Rooms (R1–R3)',
+              hazard: 'Extreme cold (-18°C rooms) & direct hand contact with frozen cartons',
+              effects: 'Frostbite, numb fingers, cold stress, hypothermia',
+              prob: 3,
+              sev: 2,
+              engineering: 'Functional PVC strip curtains, warm-up break area',
+              admin: 'Timed R1–R3 rotation/warm-up schedule, pre-shift gear compliance check',
+              ppe: 'Freezer-rated grip gloves, thermal suit/jacket, headwear, insulated boots',
+              dueDate: 'Within 1 week',
+            },
+            {
+              id: 'h2',
+              category: 'Health',
+              area: 'Whole Facility',
+              hazard: 'Temperature swings & respiratory pathogens (frequent colds)',
+              effects: 'Frequent colds, flu, airway irritation, cross-infection',
+              prob: 3,
+              sev: 1,
+              engineering: 'Proper ante-room/office ventilation, warm drinking water station',
+              admin: 'Temporary light-duty reassignment or rest protocol for ill staff, periodic medical exams, NMIS hygiene/uniform checks',
+              ppe: 'Face masks (when symptomatic), clean protective uniforms',
+              dueDate: 'Within 2–4 weeks',
+            },
+            {
+              id: 'h3',
+              category: 'Health',
+              area: 'Cold Rooms & Machinery',
+              hazard: 'Refrigerant gas leak (Ammonia / synthetic coolant)',
+              effects: 'Eye/skin chemical burns, lung injury, asphyxiation',
+              prob: 1,
+              sev: 3,
+              engineering: 'Gas leak detectors linked to audible sirens, pipe barriers against forklifts',
+              admin: 'Preventive refrigeration maintenance, upwind evacuation map & quarterly drills',
+              ppe: 'Emergency respirators, goggles, chemical gloves (responders)',
+              dueDate: 'Within 30–60 days',
+            },
+            {
+              id: 'h4',
+              category: 'Health',
+              area: 'Dock Mouth & Yard',
+              hazard: 'Delivery truck exhaust (CO) & compressor noise',
+              effects: 'Headaches, dizziness, CO poisoning, hearing loss',
+              prob: 2,
+              sev: 2,
+              engineering: 'Electric forklifts indoors, dock bay ventilation, acoustic barriers',
+              admin: 'Strict no-idling rule at dock mouth, periodic air/noise monitoring',
+              ppe: 'Earplugs or earmuffs near compressors',
+              dueDate: 'Within 30 days',
+            },
+            {
+              id: 'h5',
+              category: 'Health',
+              area: 'Cold Rooms / Dock / Office',
+              hazard: 'Heavy manual lifting (20–25 kg cartons) & prolonged encoding posture',
+              effects: 'Back/shoulder strain, wrist, neck, and eye fatigue',
+              prob: 3,
+              sev: 2,
+              engineering: 'Pallet jacks/forklifts, ergonomic office chairs, eye-level monitors, proper lighting',
+              admin: 'Enforce DOLE lifting limits (50 kg men / 25 kg women), team-lift rule for heavy boxes, safe-lifting training, scheduled screen/stretch breaks',
+              ppe: 'High-grip freezer/work gloves',
+              dueDate: 'Within 2–4 weeks',
+            },
+            {
+              id: 'h6',
+              category: 'Health',
+              area: 'Admin & Receiving',
+              hazard: 'Work-related psychosocial stress (high-pressure inventory reconciliation, fast-paced deadlines, and team communication gaps)',
+              effects: 'Employee fatigue, turnover, and reduced focus leading to operational errors and safety incidents',
+              prob: 3,
+              sev: 2,
+              engineering: 'Standardize two-person scale tare verification, Ti-Hi pallet counts, and 3–5 box staged spot-weighing to minimize weight variances',
+              admin: 'Adopt DOLE DO 252-25 workplace mental health program, standardize clear inventory variance review procedures, encourage constructive team feedback, and conduct cross-training',
+              ppe: 'N/A',
+              dueDate: 'Within 30 days',
+            },
+            {
+              id: 'h7',
+              category: 'Health',
+              area: 'Whole Facility',
+              hazard: 'Emergency response readiness & workplace welfare upkeep',
+              effects: 'Delayed first aid, dehydration, sanitation-related illness',
+              prob: 2,
+              sev: 2,
+              engineering: 'Complete first-aid stations, potable drinking water, clean restrooms',
+              admin: 'Designate trained First Aiders & Safety Officer, post emergency contacts/maps',
+              ppe: 'Disposable first-aid gloves & masks',
+              dueDate: 'Within 30 days',
+            },
+          ],
+          medicalSurveillance:
+            'JJF Frozen Foods conducts mandatory medical surveillance for early detection and management of occupational and work-related diseases:\n• Pre-Employment Medical Examination (PEME) including chest X-ray, CBC, urinalysis, fecalysis, and fitness-to-work clearance for -18°C cold storage.\n• Annual Physical Examination (APE) for all employees, including cold-stress and respiratory health screening.\n• Audiometry screening for personnel working near refrigeration compressors and dock machinery.\n• Valid NMIS / LGU Food Handler Health Certificate renewal for all cold storage and meat-handling personnel.\n• Return-to-work medical clearance and temporary light-duty reassignment for staff recovering from respiratory or musculoskeletal conditions.',
+          firstAidEMS:
+            'JJF Frozen Foods maintains fully stocked First-Aid Kits at the Receiving Dock, Ante Room, and Admin Office, inspected monthly by Certified First Aiders. A written Memorandum of Agreement (MOA) is maintained with a nearby partner hospital/clinic located within 5 kilometers or 25 minutes travel time for immediate emergency trauma, hypothermia, frostbite, or chemical exposure care, supported by a dedicated company emergency transport vehicle and posted emergency hotlines.',
+        },
+        sec3: {
+          drugFree:
+            'In compliance with Republic Act No. 9165 (Comprehensive Dangerous Drugs Act of 2002) and DOLE DO 53-03, JJF Frozen Foods strictly prohibits the use, possession, sale, or reporting for duty under the influence of illegal drugs or alcohol. The company implements an annual Drug-Free Workplace awareness seminar, mandatory pre-employment drug testing, random drug testing (especially for forklift operators and cold-room staff), and a confidential assessment/rehabilitation referral pathway for first-time voluntary disclosures.',
+          mentalHealth:
+            'In compliance with RA 11036 (Mental Health Act), DOLE DO 208-20, and DOLE DO 252-25, JJF Frozen Foods maintains a Workplace Mental Health Program designed to prevent psychosocial stress—specifically addressing high-pressure inventory reconciliation and fast-paced dispatch deadlines. Controls include standardized two-person scale tare verification, Ti-Hi pallet counts, 3–5 box staged spot-weighing, fair inventory variance review procedures, constructive team feedback, cross-training, non-discrimination, and confidential referral to licensed mental health professionals.',
+          healthyLifestyle:
+            'JJF Frozen Foods promotes a Healthy Lifestyle program incorporating smoke-free/vape-free workplace rules (except designated outdoor smoking areas away from the dock), warm drinking water hydration stations outside cold rooms, ergonomic posture and safe manual-lifting coaching (50 kg men / 25 kg women), scheduled screen and stretch breaks for admin/encoding staff, and periodic nutrition and blood pressure wellness checks.',
+        },
+        sec4: {
+          hivAids:
+            'In compliance with RA 8504 and RA 11166 (Philippine HIV and AIDS Policy Act) and DOLE DO 102-10, JJF Frozen Foods enforces strict non-discrimination in hiring, promotion, and retention regardless of actual or perceived HIV status. Mandatory HIV testing as a condition of employment is strictly prohibited. All medical records are kept strictly confidential, and annual workplace awareness seminars are conducted.',
+          tuberculosis:
+            'In compliance with Executive Order No. 187, s. 2003 and DOLE DO 73-05, JJF Frozen Foods integrates Tuberculosis (TB) prevention and control through annual chest X-ray screening, symptomatic cough monitoring, prompt referral to DOH-accredited DOTS centers, non-termination of employees undergoing treatment, and temporary light-duty or paid sick-leave accommodations during the infectious phase to protect co-workers and NMIS food-safety standards.',
+          hepatitisB:
+            'In compliance with DOLE Department Advisory No. 05, s. 2010, JJF Frozen Foods prohibits discrimination against workers with Hepatitis B, protects medical confidentiality, provides education on transmission prevention and strict food-handler hygiene (NMIS sanitation standards), and promotes voluntary Hepatitis B vaccination awareness.',
+        },
+        sec5: {
+          committee: [
+            { id: 'c1', role: 'Chairperson (Employer / Representative)', name: '', position: 'Owner / General Manager' },
+            { id: 'c2', role: 'Secretary (Safety Officer)', name: '', position: 'Designated Safety Officer (SO2)' },
+            { id: 'c3', role: 'Member (OH Personnel)', name: '', position: 'OH Nurse / Physician' },
+            { id: 'c4', role: 'Member (Contractor Safety Officer, if applicable)', name: '', position: 'Contractor Representative' },
+            { id: 'c5', role: 'Member (Elected Workers\' Representative 1)', name: '', position: 'Cold Room / Warehouse Staff' },
+            { id: 'c6', role: 'Member (Elected Workers\' Representative 2)', name: '', position: 'Receiving / Admin Staff' },
+          ],
+          meetingSchedule: 'Monthly (every last Friday of the month — High-Risk Establishment standard under DO 252-25). Signed minutes are retained on-site for DOLE inspection.',
+          duties:
+            '1. Plan and develop accident prevention and health promotion programs for JJF Frozen Foods.\n2. Review and update the 13-item HIRAC Register, inspection reports, and accident/near-miss investigations.\n3. Direct the accident prevention efforts of the establishment in accordance with RA 11058 and DO 252-25.\n4. Conduct monthly safety inspections of Cold Rooms R1–R3, Ante Room, Dock, Machinery Area, and Office.\n5. Monitor compliance with mandatory DOLE reportorial requirements (WAIR, Exposure Data, Annual OSH Report, AMR) and quarterly emergency drills.',
+        },
+        sec6: {
+          safetyOfficers: [
+            { id: 'so1', name: '', level: 'SO2', certNo: '', dateIssued: '' },
+          ],
+          firstAiders: [
+            { id: 'fa1', name: '', certNo: '', validity: '', area: 'Cold Rooms / Dock' },
+          ],
+          ohPersonnel: {
+            name: '',
+            role: 'OH Nurse / Physician (Retainer / Outsourced)',
+            prcLicense: '',
+            partnerHospital: '',
+            distanceTravelTime: '',
+            moaValidity: '',
+          },
+          clinicFacilities:
+            'First-aid treatment area located near the Admin/Ante Room equipped with DOLE-compliant first-aid kits, emergency eyewash/drench station (for refrigerant/chemical splashes), thermal rewarming blankets, digital thermometer, BP apparatus, and posted emergency hospital transport protocol.',
+        },
+        sec7: {
+          orientation8hr:
+            'All JJF Frozen Foods employees (including newly hired, probationary, and deployed contractor workers) shall complete the mandatory 8-Hour OSH Orientation prior to assignment at zero cost to the worker and counted as paid working time. In accordance with Section 5 of DOLE DO 252-25 for High-Risk establishments, quarterly OSH reorientation is conducted covering cold-room entrapment, forklift safety, refrigerant leak response, and HIRAC controls.',
+          riskAssessmentReview:
+            'The Safety Officer and OSH Committee shall formally review and update the HIRAC Register at least annually, or immediately following any workplace accident, near-miss, equipment modification, refrigerant system servicing, or change in NMIS/DOLE regulations.',
+          continuingTraining: [
+            { id: 'ct1', course: '40-Hour BOSH Training (SO2) / Refresher', participants: 'Designated Safety Officer(s)', schedule: 'Annual / Per Accreditation', provider: 'OSHC / DOLE-Accredited STO' },
+            { id: 'ct2', course: 'Standard First Aid & Basic Life Support', participants: 'Designated First Aiders', schedule: 'Per 2-Yr Validity', provider: 'Philippine Red Cross' },
+            { id: 'ct3', course: 'Forklift Safety & Operator Certification', participants: 'Forklift & Dock Operators', schedule: 'Semi-Annual', provider: 'TESDA / Accredited Provider' },
+            { id: 'ct4', course: 'Ammonia / Refrigerant Leak & Emergency Response', participants: 'Cold Room & Machinery Personnel', schedule: 'Quarterly', provider: 'In-House SO2 / BFP / Refrigeration Tech' },
+            { id: 'ct5', course: 'Safe Manual Lifting & NMIS Food Hygiene', participants: 'All Cold Storage & Receiving Staff', schedule: 'Semi-Annual', provider: 'In-House QA & Safety Officer' },
+          ],
+          workPermitSystem:
+            'A written Permit-to-Work (PTW) approved by the Safety Officer and Operations Manager is strictly required prior to performing any non-routine high-risk work:\n• Hot Work Permit (welding, cutting, grinding near insulated panels or machinery)\n• Cold-Room Electrical & Refrigeration Maintenance Permit (Lockout/Tagout — LOTO mandatory)\n• Working at Heights Permit (rack repair, roof/evaporator servicing above 2 meters)\n• Confined Space / Machinery Room Entry Permit (gas testing & standby buddy mandatory)',
+        },
+        sec8: {
+          toolboxMeetings:
+            'A mandatory 5 to 10-minute Pre-Shift Toolbox / Safety Meeting is conducted daily before cold-room and receiving operations begin. Topics include pre-shift thermal PPE inspection, R1–R3 frost dry-scraping (no wet mopping), forklift horn rule at PVC strip curtains, pallet stacking height caps, truck wheel chocking/key-drop rule, and daily freezer panic-bar/alarm check. Signed attendance sheets are logged daily.',
+          jsaProcedures:
+            'Job Safety Analysis (JSA) is prepared and reviewed before executing high-risk or non-routine tasks (e.g., unloading oversized 25 kg frozen meat shipments, defrosting/servicing evaporators in R1–R3, changing forklift batteries, or servicing ammonia/refrigerant lines). Each JSA breaks the job into steps, identifies specific hazards, and specifies mandatory engineering, administrative, and PPE controls.',
+        },
+        sec9: {
+          investigationProtocol:
+            'All workplace accidents, near-misses, dangerous occurrences, and occupational illnesses shall be reported immediately to the Supervisor and Safety Officer. The Safety Officer and OSH Committee shall conduct a formal root-cause investigation within 24 hours (immediately for fatal or disabling injuries), document corrective and preventive actions (CAPA), and verify implementation to prevent recurrence.',
+          recordingRetention:
+            'JJF Frozen Foods maintains a chronological on-site Work Accident / Illness Logbook recording all first-aid cases, medical treatment cases, lost-time injuries, property damage, and near-misses. All OSH records and investigation files are retained on-site for at least three (3) years for DOLE inspection.',
+          reportingProtocol:
+            'Fatalities and major disabling accidents shall be reported to the DOLE Regional Office within 24 hours via fastest means of communication. Routine monthly Work Accident/Illness Reports (WAIR) are submitted on or before the 30th of every month (even with zero incidents) via the DOLE Regional Office or reports.dole.gov.ph, alongside the Annual Exposure Data (Jan 30), Annual OSH Report (Jan 31), and Annual Medical Report (Mar 31).',
+        },
+        sec10: {
+          ppePolicyNote:
+            'All Personal Protective Equipment (PPE) listed below is provided 100% FREE OF CHARGE by JJF Frozen Foods in accordance with RA 11058 and DOLE DO 252-25. Damaged or worn-out PPE is replaced immediately at no cost to the worker.',
+          ppeMatrix: [
+            { id: 'p1', role: 'Cold Rooms (R1–R3 at -18°C)', ppe: 'Freezer-rated thermal suit/jacket, insulated grip gloves, thermal headwear/balaclava, slip-resistant insulated steel-toe boots', frequency: 'Pre-shift inspection; replace when damaged/worn' },
+            { id: 'p2', role: 'Receiving Dock, Ante Room & Forklift Ops', ppe: 'High-visibility vest, slip-resistant steel-toe safety shoes, high-grip work gloves, breakaway ID', frequency: 'Daily mandatory wear on dock' },
+            { id: 'p3', role: 'Maintenance & Refrigeration Responders', ppe: 'Insulated electrical tools/gloves, earplugs/earmuffs near compressors, emergency respirators, chemical goggles & chemical gloves (leak response)', frequency: 'Task-specific & quarterly inspection' },
+            { id: 'p4', role: 'Office / Admin & Symptomatic Staff', ppe: 'Closed-toe shoes & high-vis vest when entering dock; face masks (when symptomatic); clean NMIS uniforms; disposable first-aid gloves for First Aiders', frequency: 'As required / NMIS hygiene checks' },
+          ],
+        },
+        sec11: {
+          signages: [
+            { id: 'sg1', label: 'EXTREME COLD (-18°C) — Thermal PPE Mandatory Before Entry', location: 'All Cold Room Doors (R1–R3)', installed: true },
+            { id: 'sg2', label: 'CAUTION: SLIPPERY FLOOR — Condensation / Frost Hazard', location: 'Ante Room & Dock Thresholds', installed: true },
+            { id: 'sg3', label: 'FORKLIFT TRAFFIC — Sound Horn at PVC Strip Curtains / Pedestrian Lane Only', location: 'Ante Room, Dock & Yard', installed: true },
+            { id: 'sg4', label: 'STRICT NO-IDLING ZONE & WHEEL CHOCKS REQUIRED', location: 'Receiving Dock Bays', installed: true },
+            { id: 'sg5', label: 'EMERGENCY EXIT & GLOW-IN-THE-DARK PANIC RELEASE BAR', location: 'Inside R1–R3 Doors & All Facility Exits', installed: true },
+            { id: 'sg6', label: 'DANGER: AMMONIA / REFRIGERANT — Upwind Evacuation Map & Assembly Area', location: 'Machinery Area, Dock & Bulletin Board', installed: true },
+            { id: 'sg7', label: 'NO SMOKING / VAPING & NMIS HYGIENE / HANDWASHING SIGNAGE', location: 'Whole Facility & Restrooms', installed: true },
+          ],
+          additionalNotes: 'All safety signages use high-contrast, moisture-resistant materials in English and Filipino, inspected monthly during OSH Committee walkthroughs.',
+        },
+        sec12: {
+          dustFrostSanitation:
+            'To maintain NMIS sanitation and prevent condensation/ice hazards, the Ante Room is dry-mopped immediately when damp, and frost inside Cold Rooms R1–R3 is strictly dry-scraped (wet mopping inside sub-zero rooms is prohibited). Proper ventilation and intact PVC strip curtains control fogging and airborne contaminants.',
+          tempStructuresRacking:
+            'Only intact HDPE pallets are permitted in Cold Rooms and Dock areas. Damaged pallets are immediately pulled from circulation. Racking systems are equipped with rack stoppers/guards, stacking heights are capped, and meat cartons are tightly shrink-wrapped to prevent collapse.',
+          liftingForklifts:
+            'Only certified operators may operate electric forklifts indoors. Forklifts undergo daily pre-operation brake, horn, and light checks. Manual lifting strictly adheres to DOLE limits (50 kg maximum for men; 25 kg maximum for women), with mandatory two-person team lifts or pallet jacks for heavy 20–25 kg frozen meat cartons.',
+          electricalMechanicalComms:
+            'All cold-room electrical installations use moisture-sealed conduits and fixtures. Office power strips are audited to prevent overloading. Refrigeration compressors and ammonia/coolant piping receive preventive maintenance and steel forklift impact barriers. Two-way radios / intercoms and audible entrapment alarms ensure reliable communication inside insulated rooms.',
+        },
+        sec13: {
+          welfareChecklist: [
+            { id: 'w1', facility: 'Potable & warm drinking water station outside cold rooms', available: true, remarks: 'Sanitized and refilled daily' },
+            { id: 'w2', facility: 'Heated / ambient warm-up break room for cold-room staff', available: true, remarks: 'Used for timed R1–R3 rotation breaks' },
+            { id: 'w3', facility: 'Clean, separate sanitary restrooms & handwashing stations', available: true, remarks: 'Stocked with soap, sanitizer & drying supplies' },
+            { id: 'w4', facility: 'NMIS-compliant uniform changing & locker rooms', available: true, remarks: 'Separated from meat handling zones' },
+            { id: 'w5', facility: 'Lactation station (RA 10028 compliance, as applicable)', available: false, remarks: 'Designated private area available upon need' },
+            { id: 'w6', facility: 'PWD-accessible pathways & restroom access (where applicable)', available: true, remarks: 'Unobstructed ground-level access maintained' },
+          ],
+        },
+        sec14: {
+          hotlines: {
+            bfp: '',
+            pnp: '',
+            hospital: '',
+            dole: '',
+          },
+          assemblyArea: '',
+          dcg: [
+            { id: 'd1', role: 'Incident Commander', name: '', contact: '', duties: 'Overall emergency command, external agency coordination, all-clear declaration' },
+            { id: 'd2', role: 'Fire Brigade Leader', name: '', contact: '', duties: 'Fight incipient fires (Class C/ABC), shut off power if safe, coordinate with BFP' },
+            { id: 'd3', role: 'Evacuation & Headcount Marshal', name: '', contact: '', duties: 'Guide staff/drivers upwind to assembly area, verify R1–R3 log & headcount' },
+            { id: 'd4', role: 'First Aid / Search & Rescue Team', name: '', contact: '', duties: 'Provide hypothermia/trauma first aid, assist trapped personnel, coordinate ambulance' },
+            { id: 'd5', role: 'Ammonia / Refrigerant Spill Team', name: '', contact: '', duties: 'Don emergency respirators/chemical PPE, isolate refrigerant valves, secure perimeter' },
+          ],
+          protocols: {
+            entrapment: 'Activate glow-in-the-dark interior panic release bar and audible entrapment alarm. Supervisor immediately verifies R1–R3 entry/exit log, rescues worker, initiates gradual rewarming first aid, and transports to partner hospital for hypothermia/frostbite evaluation.',
+            refrigerant: 'Trigger audible gas-leak siren immediately. Evacuate all workers, drivers, and visitors UPWIND to the designated Assembly Area. Perform headcount. Only trained responders with emergency respirators, goggles, and chemical gloves may isolate valves. Notify BFP immediately.',
+            fire: 'Sound fire alarm, cut electrical power if safe, use Class C/ABC fire extinguisher for incipient fires only, keep all emergency exits 100% clear, and evacuate to Assembly Area.',
+            earthquake: 'Execute Duck, Cover, and Hold away from high meat-pallet racks and overhead evaporators. Once shaking stops, evacuate calmly to the open Assembly Area, inspect refrigerant lines and electrical panels before re-entry.',
+            powerOutage: 'Keep all Cold Room R1–R3 insulated doors strictly closed to preserve -18°C cold chain. Activate emergency backup lighting and generator (if equipped), monitor room temperatures, and verify all personnel have exited cold rooms safely.',
+          },
+          drillSchedule: 'Quarterly (Q1: Fire & Exit Drill; Q2: Earthquake & Rack Safety Drill; Q3: Ammonia/Refrigerant Upwind Evacuation Drill; Q4: Cold-Room Entrapment & Combined Emergency Drill). Drill evaluations and photos are documented on-site.',
+        },
+        sec15: {
+          biodegradableMeat: 'Condemned meat, trimmings, and organic waste are placed in sealed, color-coded leak-proof bins, stored in a dedicated holding area away from clean stock, and disposed of strictly in accordance with NMIS and RA 9003 regulations.',
+          recyclables: 'Clean cardboard meat cartons, shrink wrap, and intact plastic straps are flattened, segregated in designated dry bins, and turned over to accredited recyclers.',
+          residual: 'Non-recyclable general workplace waste is segregated in covered residual bins for scheduled municipal collection.',
+          hazardousWaste: 'Spent fluorescent lamps/LEDs, used refrigeration compressor oil, forklift batteries, and chemical containers are labeled, stored in a bunded hazardous waste area, and hauled exclusively by DENR-accredited TSD/hazardous waste haulers.',
+          accreditedHauler: '',
+        },
+        sec16: {
+          doleReports: [
+            { id: 'r1', report: 'Work Accident / Illness Report (WAIR)', frequency: 'On or before the 30th of every month (even if zero incidents)', destination: 'DOLE Regional Office / reports.dole.gov.ph', assignedTo: 'Safety Officer', lastFiled: '' },
+            { id: 'r2', report: 'Annual Work Accident / Illness Exposure Data', frequency: 'On or before January 30', destination: 'DOLE Regional Office', assignedTo: 'Safety Officer', lastFiled: '' },
+            { id: 'r3', report: 'Annual OSH Program & Activity Report', frequency: 'On or before January 31', destination: 'DOLE Regional Office', assignedTo: 'Safety Officer', lastFiled: '' },
+            { id: 'r4', report: 'Annual Medical Report (AMR)', frequency: 'On or before March 31', destination: 'DOLE Regional Office', assignedTo: 'OH Personnel / Nurse', lastFiled: '' },
+            { id: 'r5', report: 'OSH Committee Meeting Minutes', frequency: 'Monthly (High-Risk Establishment)', destination: 'Retained On-Site for DOLE Inspection', assignedTo: 'OSH Committee Secretary', lastFiled: '' },
+          ],
+        },
+        sec17: {
+          hierarchySummary:
+            'JJF Frozen Foods manages all 13 identified Safety and Health hazards (detailed in Item 2.a HIRAC Register) using the DOLE Hierarchy of Controls: (1) Elimination, (2) Substitution, (3) Engineering Controls (PVC strip curtains, panic release bars, gas leak detectors, painted forklift lanes, ergonomic aids), (4) Administrative Controls (dry-scraping frost, timed -18°C rotations, forklift horn & key-drop rules, DOLE lifting limits, mental health & inventory variance SOPs), and (5) Free Job-Appropriate PPE.',
+          week1: 'Install/verify absorbent mats, non-slip strips, and intact PVC curtains; enforce dry-scraping inside R1–R3; inspect freezer panic bars/alarms & launch R1–R3 entry/exit log; enforce cold-room rotation schedules and full thermal PPE.',
+          week2: 'Inspect and replace damaged HDPE pallets; install rack stoppers/guards; enforce pallet stacking height caps and tight shrink-wrapping.',
+          weeks2to4: 'Paint pedestrian/forklift lanes, install convex mirrors, enforce wheel chocks and driver key-drop; audit electrical wiring, office power strips, and exit clearances; roll out ergonomic adjustments & DOLE lifting limits; launch respiratory light-duty protocol.',
+          days30to60: 'Construct driver pass-through window and dock walkway barrier; enforce strict no-idling rule and air/noise monitoring; install refrigerant gas detectors and pipe barriers; conduct quarterly upwind evacuation drill; roll out DOLE DO 252-25 Mental Health Program & standardized spot-weighing SOPs.',
+        },
+        sec18: {
+          penalties: [
+            { id: 'pn1', violation: 'Entering Cold Rooms (R1–R3) without complete thermal PPE or bypassing entry/exit log', o1: 'Verbal / Written Warning', o2: 'Written Reprimand + Retraining', o3: '1–3 Days Suspension', o4: 'Dismissal (subject to due process)' },
+            { id: 'pn2', violation: 'Wet-mopping inside sub-zero cold rooms (R1–R3) or leaving spills unaddressed in Ante Room', o1: 'Verbal / Written Warning', o2: 'Written Reprimand + Retraining', o3: '1–3 Days Suspension', o4: 'Dismissal (subject to due process)' },
+            { id: 'pn3', violation: 'Operating forklift without certification, failing to sound horn at PVC curtains, or speeding', o1: 'Written Reprimand + Operator Suspension', o2: '3 Days Suspension + Recertification', o3: '5–7 Days Suspension', o4: 'Dismissal (subject to due process)' },
+            { id: 'pn4', violation: 'Blocking emergency exits, fire extinguishers, or tampering with freezer panic bars / gas detectors', o1: 'Written Reprimand', o2: '1–3 Days Suspension', o3: '5 Days Suspension', o4: 'Dismissal (subject to due process)' },
+            { id: 'pn5', violation: 'Reporting for duty under the influence of alcohol or illegal drugs (RA 9165 violation)', o1: 'Immediate Removal from Duty + Administrative Hearing', o2: 'Suspension / Rehabilitation Program or Dismissal', o3: 'Dismissal (subject to due process)', o4: 'Dismissal (subject to due process)' },
+            { id: 'pn6', violation: 'Failure to wear high-vis vest / safety shoes on dock or allowing unauthorized drivers in forklift lanes', o1: 'Verbal / Written Warning', o2: 'Written Reprimand', o3: '1–3 Days Suspension', o4: 'Dismissal (subject to due process)' },
+          ],
+        },
+        sec19: {
+          budgetItems: [
+            { id: 'b1', item: 'PPE & Thermal Gear', description: 'Freezer thermal suits, insulated grip gloves, slip-resistant steel-toe boots, high-vis vests, earplugs, masks', qty: 20, unitCost: 3500 },
+            { id: 'b2', item: 'Safety Signages, Mirrors & Mats', description: 'Moisture-resistant DOLE/NMIS signages, convex mirrors, absorbent doorway mats, non-slip strips, lane paint', qty: 1, unitCost: 18000 },
+            { id: 'b3', item: 'Fire, Emergency & Gas Detection Equipment', description: 'Fire extinguisher refilling/maintenance, refrigerant gas detector calibration, panic bar & alarm upkeep, first-aid refills', qty: 1, unitCost: 35000 },
+            { id: 'b4', item: 'Mandatory OSH Trainings & Certifications', description: '8-hr OSH Orientation, 40-hr BOSH (SO2), Red Cross First Aid, Forklift certification, quarterly drills', qty: 1, unitCost: 28000 },
+            { id: 'b5', item: 'Medical Surveillance & Health Programs', description: 'Annual Physical Exams (APE), audiometry, NMIS health certificates, Drug-Free & Mental Health seminars', qty: 20, unitCost: 1200 },
+            { id: 'b6', item: 'Welfare Facilities & Sanitation Upkeep', description: 'Potable/warm water station, warm-up break room upkeep, restrooms, NMIS locker maintenance, waste hauling', qty: 12, unitCost: 2500 },
+          ],
+        },
+        signatories: {
+          preparedName: '',
+          preparedTitle: 'Designated Safety Officer (SO2)',
+          preparedCertNo: '',
+          preparedDate: today,
+          approvedName: '',
+          approvedTitle: 'Owner / General Manager',
+          approvedDate: today,
+          conformedName: '',
+          conformedTitle: 'Elected Employees\' / Workers\' Representative',
+          conformedDate: today,
+        },
+      };
+    }
+
+    // =========================================================================
+    // 2. STATE & INITIALIZATION
+    // =========================================================================
+    let data = getDefaultData();
+    let ui = {
+      activeStep: 0,
+      layoutMode: 'split', // 'split' | 'edit' | 'preview'
+    };
+    let confirmCallback = null;
+
+    // =========================================================================
+    // 3. HELPERS & DOLE CALCULATORS
+    // =========================================================================
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function nl2br(str) {
+      return esc(str).replace(/\n/g, '<br />');
+    }
+
+    function formatPHP(num) {
+      const val = Number(num) || 0;
+      return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calcRisk(prob, sev) {
+      const score = (Number(prob) || 1) * (Number(sev) || 1);
+      if (score >= 6) return { score, level: 'HIGH' };
+      if (score >= 3) return { score, level: 'MEDIUM' };
+      return { score, level: 'LOW' };
+    }
+
+    function genId(prefix) {
+      return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function getHeadcountStats() {
+      const p = data.profile;
+      const m = parseInt(p.maleRegular, 10) || 0;
+      const f = parseInt(p.femaleRegular, 10) || 0;
+      const c = parseInt(p.contractors, 10) || 0;
+      const total = m + f + c;
+      const isHigh = (p.riskClassification || '').includes('High');
+      const isMed = (p.riskClassification || '').includes('Medium');
+
+      let soTier = '1 SO1 (8-hr Orientation + 2-hr TOT)';
+      if (isHigh) {
+        if (total >= 100) soTier = '1 SO3 (40-hr BOSH + 48-hr Adv. OSH + 2 yrs exp) + SO2';
+        else if (total >= 10) soTier = '1 SO2 (40-hr BOSH Training)';
+        else soTier = '1 SO1 / SO2 (High-Risk Micro Establishment)';
+      } else if (isMed) {
+        if (total >= 200) soTier = '1 SO3 + SO2';
+        else if (total >= 10) soTier = '1 SO2 (40-hr BOSH Training)';
+      } else {
+        if (total >= 200) soTier = '1 SO2 (40-hr BOSH Training)';
+      }
+
+      const firstAidersReq = total >= 100 ? 'At least 2 Certified First Aiders' : 'At least 1 Certified First Aider';
+      const ohReq =
+        total >= 50
+          ? 'Part-Time / Full-Time OH Nurse + Retainer OH Physician / Hospital MOA (≤5 km)'
+          : 'First Aider + Written MOA with Hospital/Clinic within 5 km or 25 mins travel time';
+      const committeeReq =
+        total >= 20
+          ? isHigh
+            ? 'Mandatory OSH Committee (Monthly Meetings)'
+            : 'Mandatory OSH Committee (Quarterly Meetings)'
+          : 'OSH Committee Recommended (Mandatory at ≥20 workers)';
+
+      return { m, f, c, total, soTier, firstAidersReq, ohReq, committeeReq };
+    }
+
+    function getStepCompletion(stepId) {
+      const filled = (v) => v && String(v).trim().length > 0;
+      switch (stepId) {
+        case 0:
+          return filled(data.profile.companyName) && filled(data.profile.address) && filled(data.profile.contactNumber);
+        case 1:
+          return filled(data.sec1.policyText) && filled(data.sec1.signatoryName);
+        case 2:
+          return data.sec2.hirac.length >= 1 && filled(data.sec2.medicalSurveillance) && filled(data.sec2.firstAidEMS);
+        case 3:
+          return filled(data.sec3.drugFree) && filled(data.sec3.mentalHealth) && filled(data.sec3.healthyLifestyle);
+        case 4:
+          return filled(data.sec4.hivAids) && filled(data.sec4.tuberculosis) && filled(data.sec4.hepatitisB);
+        case 5:
+          return data.sec5.committee.some((c) => filled(c.name));
+        case 6:
+          return filled(data.sec6.safetyOfficers[0]?.name) && filled(data.sec6.firstAiders[0]?.name);
+        case 7:
+          return filled(data.sec7.orientation8hr) && filled(data.sec7.workPermitSystem);
+        case 8:
+          return filled(data.sec8.toolboxMeetings) && filled(data.sec8.jsaProcedures);
+        case 9:
+          return filled(data.sec9.investigationProtocol) && filled(data.sec9.reportingProtocol);
+        case 10:
+          return data.sec10.ppeMatrix.length > 0;
+        case 11:
+          return data.sec11.signages.length > 0;
+        case 12:
+          return filled(data.sec12.dustFrostSanitation) && filled(data.sec12.electricalMechanicalComms);
+        case 13:
+          return data.sec13.welfareChecklist.length > 0;
+        case 14:
+          return filled(data.sec14.hotlines.bfp) && filled(data.sec14.assemblyArea);
+        case 15:
+          return filled(data.sec15.biodegradableMeat) && filled(data.sec15.hazardousWaste);
+        case 16:
+          return data.sec16.doleReports.length > 0;
+        case 17:
+          return filled(data.sec17.hierarchySummary) && filled(data.sec17.week1);
+        case 18:
+          return data.sec18.penalties.length > 0;
+        case 19:
+          return data.sec19.budgetItems.length > 0;
+        case 20:
+          return filled(data.signatories.preparedName) && filled(data.signatories.approvedName) && filled(data.signatories.conformedName);
+        default:
+          return false;
+      }
+    }
+
+    function updateReadinessUI() {
+      let readyCount = 0;
+      STEPS.forEach((st) => {
+        if (getStepCompletion(st.id)) readyCount++;
+      });
+      const pct = Math.round((readyCount / STEPS.length) * 100);
+      document.getElementById('readinessBar').style.width = `${pct}%`;
+      document.getElementById('readinessText').textContent = `${readyCount} / ${STEPS.length} sections ready (${pct}%)`;
+
+      const hc = getHeadcountStats();
+      document.getElementById('headerStatPill').textContent = `Workers: ${hc.total} • ${data.profile.riskClassification}`;
+    }
+
+    // =========================================================================
+    // 4. STORAGE PERSISTENCE
+    // =========================================================================
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && parsed.sec2 && Array.isArray(parsed.sec2.hirac)) {
+            data = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load localStorage:', err);
+      }
+      data = getDefaultData();
+    }
+
+    function saveToStorage(updateBadge = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        if (updateBadge) {
+          const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          document.getElementById('saveIndicator').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Saved ${t}`;
+        }
+      } catch (err) {
+        console.error('Failed to save localStorage:', err);
+      }
+    }
+
+    // =========================================================================
+    // 5. LAYOUT MODES & NAVIGATION
+    // =========================================================================
+    function cycleLayoutMode() {
+      if (window.innerWidth < 1280) {
+        ui.layoutMode = ui.layoutMode === 'preview' ? 'edit' : 'preview';
+      } else {
+        if (ui.layoutMode === 'split') ui.layoutMode = 'preview';
+        else if (ui.layoutMode === 'preview') ui.layoutMode = 'edit';
+        else ui.layoutMode = 'split';
+      }
+      applyLayoutMode();
+    }
+
+    function applyLayoutMode() {
+      const sidebar = document.getElementById('sidebarColumn');
+      const mobileNav = document.getElementById('mobileNavBar');
+      const editor = document.getElementById('editorColumn');
+      const preview = document.getElementById('previewColumn');
+      const previewCard = document.getElementById('previewCard');
+      const label = document.getElementById('layoutModeLabel');
+
+      if (ui.layoutMode === 'preview') {
+        label.textContent = 'Full Preview (Exit)';
+        sidebar.className = 'hidden';
+        mobileNav.className = 'hidden';
+        editor.className = 'hidden';
+        preview.className = 'col-span-1 lg:col-span-12 max-w-5xl mx-auto w-full';
+        previewCard.classList.remove('max-h-[calc(100vh-9.5rem)]');
+      } else if (ui.layoutMode === 'edit') {
+        label.textContent = window.innerWidth >= 1280 ? 'Edit Only' : 'Show Preview';
+        sidebar.className = 'hidden lg:block lg:col-span-3 xl:col-span-3 sticky top-32';
+        mobileNav.className = 'lg:hidden mb-4 overflow-x-auto pb-1.5';
+        editor.className = 'col-span-1 lg:col-span-9 xl:col-span-9';
+        preview.className = 'hidden';
+      } else {
+        label.textContent = 'Split View';
+        sidebar.className = 'hidden lg:block lg:col-span-3 xl:col-span-3 sticky top-32';
+        mobileNav.className = 'lg:hidden mb-4 overflow-x-auto pb-1.5';
+        editor.className = 'col-span-1 lg:col-span-9 xl:col-span-5';
+        preview.className = 'hidden xl:block xl:col-span-4 sticky top-32';
+        previewCard.classList.add('max-h-[calc(100vh-9.5rem)]');
+      }
+    }
+
+    function selectStep(stepId) {
+      ui.activeStep = Math.max(0, Math.min(STEPS.length - 1, stepId));
+      if (ui.layoutMode === 'preview') {
+        ui.layoutMode = window.innerWidth >= 1280 ? 'split' : 'edit';
+        applyLayoutMode();
+      }
+      renderNav();
+      renderActiveForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSection(delta) {
+      selectStep(ui.activeStep + delta);
+    }
+
+    function renderNav() {
+      const desktopList = document.getElementById('desktopNavList');
+      const mobileList = document.getElementById('mobileNavList');
+
+      desktopList.innerHTML = STEPS.map((st) => {
+        const active = st.id === ui.activeStep;
+        const done = getStepCompletion(st.id);
+        const dot = done
+          ? '<span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-extrabold flex-shrink-0">&#10003;</span>'
+          : '<span class="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0" title="Pending fields"></span>';
+
+        return `
+          <button onclick="selectStep(${st.id})" class="w-full text-left px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition cursor-pointer ${
+            active ? 'bg-navy-700 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-100'
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold flex-shrink-0 ${
+                active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+              }">${st.code}</span>
+              <span class="truncate">${st.short}</span>
+            </div>
+            ${dot}
+          </button>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = STEPS.map((st) => {
+        const active = st.id === ui.activeStep;
+        const done = getStepCompletion(st.id);
+        return `
+          <button onclick="selectStep(${st.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+            active ? 'bg-navy-700 text-white border-navy-700' : 'bg-white text-slate-700 border-slate-200'
+          }">
+            <span>${st.code}. ${st.short}</span>
+            <span class="w-2 h-2 rounded-full ${done ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = STEPS[ui.activeStep];
+      document.getElementById('stepBadge').textContent =
+        cur.id === 0 ? 'Company Profile' : cur.id === 20 ? 'Official Signatories' : `Official DOLE Item ${cur.code} of 19`;
+      document.getElementById('sectionHeading').textContent = cur.title;
+
+      const isFirst = ui.activeStep === 0;
+      const isLast = ui.activeStep === STEPS.length - 1;
+      ['btnPrevTop', 'btnPrevBot'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.disabled = isFirst;
+        el.classList.toggle('opacity-40', isFirst);
+        el.classList.toggle('pointer-events-none', isFirst);
+      });
+      ['btnNextTop', 'btnNextBot'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.disabled = isLast;
+        el.classList.toggle('opacity-40', isLast);
+        el.classList.toggle('pointer-events-none', isLast);
+      });
+    }
+
+    // =========================================================================
+    // 6. FORM RENDERERS FOR PROFILE + ALL 19 ITEMS + SIGNATORIES
+    // =========================================================================
+    function renderActiveForm() {
+      const el = document.getElementById('formContainer');
+      const map = {
+        0: renderStep0Profile,
+        1: renderStep1Commitment,
+        2: renderStep2GeneralSH,
+        3: renderStep3DrugMental,
+        4: renderStep4HivTbHepB,
+        5: renderStep5Committee,
+        6: renderStep6Personnel,
+        7: renderStep7TrainingPermits,
+        8: renderStep8ToolboxJSA,
+        9: renderStep9Investigation,
+        10: renderStep10PPE,
+        11: renderStep11Signages,
+        12: renderStep12DustLiftingSystems,
+        13: renderStep13Welfare,
+        14: renderStep14Emergency,
+        15: renderStep15SolidWaste,
+        16: renderStep16Reportorial,
+        17: renderStep17ControlSummary,
+        18: renderStep18Penalties,
+        19: renderStep19Budget,
+        20: renderStep20Signatories,
+      };
+      el.innerHTML = (map[ui.activeStep] || renderStep0Profile)();
+      updateReadinessUI();
+      if (ui.activeStep === 0) updateDoleClassifierBox();
+      if (ui.activeStep === 19) updateBudgetTotalsUI();
+    }
+
+    // --- STEP 0: COMPANY PROFILE ---
+    function renderStep0Profile() {
+      const p = data.profile;
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Company / Establishment Name *</label>
+            <input type="text" value="${esc(p.companyName)}" oninput="setPath('profile.companyName', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-navy-600 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Complete Facility Address *</label>
+            <input type="text" value="${esc(p.address)}" placeholder="[Enter Complete Facility Address, City, Province]" oninput="setPath('profile.address', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Number *</label>
+            <input type="text" value="${esc(p.contactNumber)}" placeholder="e.g., (075) XXX-XXXX / 0917-XXX-XXXX" oninput="setPath('profile.contactNumber', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Official Email Address</label>
+            <input type="email" value="${esc(p.email)}" placeholder="e.g., osh@jjffrozenfoods.com" oninput="setPath('profile.email', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nature of Business / Industry</label>
+            <input type="text" value="${esc(p.natureOfBusiness)}" oninput="setPath('profile.natureOfBusiness', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Risk Classification</label>
+            <select onchange="setPath('profile.riskClassification', this.value); updateDoleClassifierBox();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+              <option value="High-Risk Establishment" ${p.riskClassification === 'High-Risk Establishment' ? 'selected' : ''}>High-Risk Establishment</option>
+              <option value="Medium-Risk Establishment" ${p.riskClassification === 'Medium-Risk Establishment' ? 'selected' : ''}>Medium-Risk Establishment</option>
+              <option value="Low-Risk Establishment" ${p.riskClassification === 'Low-Risk Establishment' ? 'selected' : ''}>Low-Risk Establishment</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Primary High-Risk Basis</label>
+            <input type="text" value="${esc(p.riskJustification)}" oninput="setPath('profile.riskJustification', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Date Prepared</label>
+            <input type="date" value="${esc(p.datePrepared)}" oninput="setPath('profile.datePrepared', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Effectivity Date</label>
+            <input type="date" value="${esc(p.effectivityDate)}" oninput="setPath('profile.effectivityDate', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <!-- Headcount Breakdown -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Total Workers On-Site (Auto-Totaled)</div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Male Regular</label>
+              <input type="number" min="0" value="${esc(p.maleRegular)}" oninput="setPath('profile.maleRegular', this.value); updateDoleClassifierBox();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Female Regular</label>
+              <input type="number" min="0" value="${esc(p.femaleRegular)}" oninput="setPath('profile.femaleRegular', this.value); updateDoleClassifierBox();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Contractors / Agency</label>
+              <input type="number" min="0" value="${esc(p.contractors)}" oninput="setPath('profile.contractors', this.value); updateDoleClassifierBox();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center" />
+            </div>
+          </div>
+          <div id="doleClassifierBox" class="p-3.5 rounded-xl bg-navy-50 border border-navy-200 text-xs space-y-1"></div>
+        </div>
+      `;
+    }
+
+    function updateDoleClassifierBox() {
+      const box = document.getElementById('doleClassifierBox');
+      if (!box) return;
+      const hc = getHeadcountStats();
+      box.innerHTML = `
+        <div class="font-extrabold text-navy-800 text-sm">Total Workers On-Site: ${hc.total} (${hc.m} Male, ${hc.f} Female, ${hc.c} Contractors)</div>
+        <div><strong class="text-navy-700">Required Safety Officer:</strong> ${esc(hc.soTier)}</div>
+        <div><strong class="text-navy-700">Required First Aiders:</strong> ${esc(hc.firstAidersReq)}</div>
+        <div><strong class="text-navy-700">OH Personnel / Clinic:</strong> ${esc(hc.ohReq)}</div>
+        <div><strong class="text-navy-700">OSH Committee:</strong> ${esc(hc.committeeReq)}</div>
+      `;
+    }
+
+    // --- ITEM 1: COMPANY COMMITMENT ---
+    function renderStep1Commitment() {
+      const s = data.sec1;
+      return `
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-navy-800">
+          <strong>DOLE DO 252-25 Requirement:</strong> Signed policy commitment affirming RA 11058, DO 252-25, and the 4 Statutory Workers' Rights (Right to Know, Refuse Unsafe Work, Report Accidents, and Free PPE).
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Official OSH Commitment Statement</label>
+          <textarea rows="10" oninput="setPath('sec1.policyText', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-navy-600 focus:outline-none">${esc(s.policyText)}</textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Commitment Signatory Name *</label>
+            <input type="text" value="${esc(s.signatoryName)}" placeholder="Full Name of Owner / GM" oninput="setPath('sec1.signatoryName', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Title / Designation</label>
+            <input type="text" value="${esc(s.signatoryTitle)}" oninput="setPath('sec1.signatoryTitle', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ITEM 2: GENERAL SAFETY & HEALTH PROGRAMS (2a HIRAC, 2b Med Surveillance, 2c First Aid & EMS) ---
+    function renderStep2GeneralSH() {
+      const hirac = data.sec2.hirac;
+      const high = hirac.filter((x) => calcRisk(x.prob, x.sev).level === 'HIGH').length;
+      const med = hirac.filter((x) => calcRisk(x.prob, x.sev).level === 'MEDIUM').length;
+      const low = hirac.filter((x) => calcRisk(x.prob, x.sev).level === 'LOW').length;
+
+      const rows = hirac
+        .map((h, i) => {
+          const { score, level } = calcRisk(h.prob, h.sev);
+          const rCls =
+            level === 'HIGH'
+              ? 'bg-red-100 text-red-800 border-red-200'
+              : level === 'MEDIUM'
+              ? 'bg-amber-100 text-amber-800 border-amber-200'
+              : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          const cCls = h.category === 'Safety' ? 'bg-sky-100 text-sky-800' : 'bg-indigo-100 text-indigo-800';
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-slate-500">#${i + 1}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${cCls}">${esc(h.category)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${rCls}">P${h.prob}&times;S${h.sev}=${score} ${level}</span>
+                  <span class="text-xs font-bold text-slate-800">${esc(h.area)}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="openHiracModal('${h.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-50 hover:bg-navy-100 text-navy-700 cursor-pointer">Edit</button>
+                  <button onclick="confirmDeleteHirac('${h.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-red-50 hover:bg-red-100 text-red-700 cursor-pointer">Del</button>
+                </div>
+              </div>
+              <div class="text-xs font-bold text-slate-900">${esc(h.hazard)}</div>
+              <div class="text-[11px] text-slate-600"><strong>Effects:</strong> ${esc(h.effects)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px] text-slate-600 pt-1">
+                <div class="bg-slate-50 p-2 rounded-lg"><strong>Eng:</strong> ${esc(h.engineering)}</div>
+                <div class="bg-slate-50 p-2 rounded-lg"><strong>Admin:</strong> ${esc(h.admin)}</div>
+                <div class="bg-sky-50/70 p-2 rounded-lg"><strong>PPE:</strong> ${esc(h.ppe)} &bull; <strong>Due:</strong> ${esc(h.dueDate)}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      return `
+        <!-- 2.a HIRAC -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-navy-800">2.a. Hazard Identification, Risk Assessment &amp; Control (HIRAC)</h3>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] font-bold">
+                <span class="text-slate-600">${hirac.length} Total</span>
+                <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800">HIGH: ${high}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">MEDIUM: ${med}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">LOW: ${low}</span>
+              </div>
+            </div>
+            <button onclick="openHiracModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-700 hover:bg-navy-800 text-white cursor-pointer">+ Add Hazard Row</button>
+          </div>
+          <div class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scroll pr-1">${rows}</div>
+        </div>
+
+        <!-- 2.b Medical Surveillance -->
+        <div class="pt-4 border-t border-slate-200">
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">2.b. Medical Surveillance Program</label>
+          <textarea rows="5" oninput="setPath('sec2.medicalSurveillance', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(data.sec2.medicalSurveillance)}</textarea>
+        </div>
+
+        <!-- 2.c First Aid & EMS -->
+        <div class="pt-3 border-t border-slate-200">
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">2.c. First Aid and Emergency Medical Services</label>
+          <textarea rows="4" oninput="setPath('sec2.firstAidEMS', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(data.sec2.firstAidEMS)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 3: DRUG-FREE, MENTAL HEALTH, HEALTHY LIFESTYLE ---
+    function renderStep3DrugMental() {
+      const s = data.sec3;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Drug-Free Workplace Program (RA 9165 / DOLE DO 53-03)</label>
+          <textarea rows="4" oninput="setPath('sec3.drugFree', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.drugFree)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Mental Health Services in the Workplace (RA 11036 / DOLE DO 208-20 &amp; DO 252-25)</label>
+          <textarea rows="5" oninput="setPath('sec3.mentalHealth', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.mentalHealth)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Healthy Lifestyle, Ergonomics &amp; Hydration Program</label>
+          <textarea rows="4" oninput="setPath('sec3.healthyLifestyle', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.healthyLifestyle)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 4: HIV-AIDS, TB, HEPATITIS B ---
+    function renderStep4HivTbHepB() {
+      const s = data.sec4;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">HIV and AIDS Prevention &amp; Control (RA 8504 / RA 11166 / DOLE DO 102-10)</label>
+          <textarea rows="4" oninput="setPath('sec4.hivAids', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.hivAids)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Tuberculosis (TB) Prevention &amp; Control (EO 187, s. 2003 / DOLE DO 73-05)</label>
+          <textarea rows="4" oninput="setPath('sec4.tuberculosis', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.tuberculosis)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Hepatitis B Prevention &amp; Control (DOLE Advisory No. 05, s. 2010)</label>
+          <textarea rows="4" oninput="setPath('sec4.hepatitisB', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.hepatitisB)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 5: OSH COMMITTEE ---
+    function renderStep5Committee() {
+      const s = data.sec5;
+      const rows = s.committee
+        .map(
+          (cm, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <input type="text" value="${esc(cm.role)}" placeholder="Role" oninput="setArrField('sec5.committee', ${i}, 'role', this.value)" class="sm:col-span-5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+            <input type="text" value="${esc(cm.name)}" placeholder="Full Name *" oninput="setArrField('sec5.committee', ${i}, 'name', this.value)" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <input type="text" value="${esc(cm.position)}" placeholder="Dept / Position" oninput="setArrField('sec5.committee', ${i}, 'position', this.value)" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <button onclick="removeArrRow('sec5.committee', ${i})" class="sm:col-span-1 text-red-600 hover:bg-red-50 rounded-lg py-1 font-bold text-xs cursor-pointer">&times;</button>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-navy-800">OSH Committee Members (DO 252-25 Composition)</h3>
+            <button onclick="addArrRow('sec5.committee', { id: genId('c'), role: 'Member (Workers\' Representative)', name: '', position: '' })" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Member</button>
+          </div>
+          <div class="space-y-2">${rows}</div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Meeting Schedule</label>
+          <input type="text" value="${esc(s.meetingSchedule)}" oninput="setPath('sec5.meetingSchedule', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Statutory Duties &amp; Functions</label>
+          <textarea rows="5" oninput="setPath('sec5.duties', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.duties)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 6: OSH PERSONNEL & FACILITIES ---
+    function renderStep6Personnel() {
+      const s = data.sec6;
+      const soRows = s.safetyOfficers
+        .map(
+          (so, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-navy-700">Safety Officer #${i + 1}</span>
+              ${s.safetyOfficers.length > 1 ? `<button onclick="removeArrRow('sec6.safetyOfficers', ${i})" class="text-xs text-red-600 font-semibold cursor-pointer">Remove</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${esc(so.name)}" placeholder="Full Name *" oninput="setArrField('sec6.safetyOfficers', ${i}, 'name', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <select onchange="setArrField('sec6.safetyOfficers', ${i}, 'level', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                <option value="SO1" ${so.level === 'SO1' ? 'selected' : ''}>SO1</option>
+                <option value="SO2" ${so.level === 'SO2' ? 'selected' : ''}>SO2 (40-hr BOSH)</option>
+                <option value="SO3" ${so.level === 'SO3' ? 'selected' : ''}>SO3 (BOSH + 48-hr Adv.)</option>
+              </select>
+              <input type="text" value="${esc(so.certNo)}" placeholder="BOSH / COSH Certificate No." oninput="setArrField('sec6.safetyOfficers', ${i}, 'certNo', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(so.dateIssued)}" placeholder="Date Issued / Validity" oninput="setArrField('sec6.safetyOfficers', ${i}, 'dateIssued', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const faRows = s.firstAiders
+        .map(
+          (fa, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-emerald-800">Certified First Aider #${i + 1}</span>
+              ${s.firstAiders.length > 1 ? `<button onclick="removeArrRow('sec6.firstAiders', ${i})" class="text-xs text-red-600 font-semibold cursor-pointer">Remove</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${esc(fa.name)}" placeholder="Full Name *" oninput="setArrField('sec6.firstAiders', ${i}, 'name', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(fa.certNo)}" placeholder="PRC / DOLE First Aid Cert No." oninput="setArrField('sec6.firstAiders', ${i}, 'certNo', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(fa.validity)}" placeholder="Cert Validity Date" oninput="setArrField('sec6.firstAiders', ${i}, 'validity', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(fa.area)}" placeholder="Assigned Area / Shift" oninput="setArrField('sec6.firstAiders', ${i}, 'area', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-navy-800">Designated Safety Officer(s)</h3>
+            <button onclick="addArrRow('sec6.safetyOfficers', { id: genId('so'), name: '', level: 'SO2', certNo: '', dateIssued: '' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add SO</button>
+          </div>
+          ${soRows}
+        </div>
+        <div class="space-y-2.5 pt-3 border-t border-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-navy-800">Certified First Aider(s)</h3>
+            <button onclick="addArrRow('sec6.firstAiders', { id: genId('fa'), name: '', certNo: '', validity: '', area: '' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer">+ Add First Aider</button>
+          </div>
+          ${faRows}
+        </div>
+        <div class="space-y-2.5 pt-3 border-t border-slate-200">
+          <h3 class="text-sm font-extrabold text-navy-800">OH Personnel &amp; Partner Hospital MOA</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" value="${esc(s.ohPersonnel.name)}" placeholder="OH Nurse / Physician Name" oninput="setPath('sec6.ohPersonnel.name', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input type="text" value="${esc(s.ohPersonnel.prcLicense)}" placeholder="PRC License No." oninput="setPath('sec6.ohPersonnel.prcLicense', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input type="text" value="${esc(s.ohPersonnel.partnerHospital)}" placeholder="Partner Hospital / Clinic Name (MOA)" oninput="setPath('sec6.ohPersonnel.partnerHospital', this.value)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input type="text" value="${esc(s.ohPersonnel.distanceTravelTime)}" placeholder="Distance / Travel Time (≤5 km / 25 mins)" oninput="setPath('sec6.ohPersonnel.distanceTravelTime', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input type="text" value="${esc(s.ohPersonnel.moaValidity)}" placeholder="MOA Validity Date" oninput="setPath('sec6.ohPersonnel.moaValidity', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+        </div>
+        <div class="pt-2">
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Clinic / First-Aid Room Facilities</label>
+          <textarea rows="3" oninput="setPath('sec6.clinicFacilities', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.clinicFacilities)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 7: TRAINING & WORK PERMITS ---
+    function renderStep7TrainingPermits() {
+      const s = data.sec7;
+      const rows = s.continuingTraining
+        .map(
+          (tr, i) => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex gap-2">
+              <input type="text" value="${esc(tr.course)}" placeholder="Training Course" oninput="setArrField('sec7.continuingTraining', ${i}, 'course', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+              <button onclick="removeArrRow('sec7.continuingTraining', ${i})" class="px-2 text-red-600 font-bold cursor-pointer">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" value="${esc(tr.participants)}" placeholder="Participants" oninput="setArrField('sec7.continuingTraining', ${i}, 'participants', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(tr.schedule)}" placeholder="Schedule" oninput="setArrField('sec7.continuingTraining', ${i}, 'schedule', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(tr.provider)}" placeholder="Provider" oninput="setArrField('sec7.continuingTraining', ${i}, 'provider', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">7.a. Orientation of All Workers on OSH (8-Hr Mandatory + Quarterly High-Risk Reorientation)</label>
+          <textarea rows="3" oninput="setPath('sec7.orientation8hr', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.orientation8hr)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">7.b. Conduct of Risk Assessment, Evaluation &amp; Control (HIRAC Review)</label>
+          <textarea rows="2" oninput="setPath('sec7.riskAssessmentReview', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.riskAssessmentReview)}</textarea>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-extrabold text-navy-800 uppercase">7.c. Continuing Training on OSH for OSH Personnel</label>
+            <button onclick="addArrRow('sec7.continuingTraining', { id: genId('ct'), course: '', participants: '', schedule: '', provider: '' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Course</button>
+          </div>
+          ${rows}
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">7.d. Work Permit System (Hot Work, Cold-Room LOTO, Heights, Machinery Room)</label>
+          <textarea rows="5" oninput="setPath('sec7.workPermitSystem', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.workPermitSystem)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 8: TOOLBOX MEETINGS & JSA ---
+    function renderStep8ToolboxJSA() {
+      const s = data.sec8;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Daily Pre-Shift Toolbox / Safety Meetings</label>
+          <textarea rows="5" oninput="setPath('sec8.toolboxMeetings', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.toolboxMeetings)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Job Safety Analysis (JSA) Procedures</label>
+          <textarea rows="5" oninput="setPath('sec8.jsaProcedures', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.jsaProcedures)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 9: ACCIDENT INVESTIGATION & REPORTING ---
+    function renderStep9Investigation() {
+      const s = data.sec9;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Accident / Incident / Near-Miss Investigation Protocol</label>
+          <textarea rows="4" oninput="setPath('sec9.investigationProtocol', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.investigationProtocol)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">On-Site Recording &amp; 3-Year Logbook Retention</label>
+          <textarea rows="3" oninput="setPath('sec9.recordingRetention', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.recordingRetention)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Mandatory DOLE Reporting Protocol (WAIR / AMR)</label>
+          <textarea rows="4" oninput="setPath('sec9.reportingProtocol', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.reportingProtocol)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 10: PPE MATRIX ---
+    function renderStep10PPE() {
+      const s = data.sec10;
+      const rows = s.ppeMatrix
+        .map(
+          (row, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex gap-2">
+              <input type="text" value="${esc(row.role)}" placeholder="Area / Job Role" oninput="setArrField('sec10.ppeMatrix', ${i}, 'role', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+              <button onclick="removeArrRow('sec10.ppeMatrix', ${i})" class="px-2 text-red-600 font-bold cursor-pointer">&times;</button>
+            </div>
+            <textarea rows="2" placeholder="Required PPE (100% Free)" oninput="setArrField('sec10.ppeMatrix', ${i}, 'ppe', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">${esc(row.ppe)}</textarea>
+            <input type="text" value="${esc(row.frequency)}" placeholder="Inspection / Replacement Frequency" oninput="setArrField('sec10.ppeMatrix', ${i}, 'frequency', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Free PPE Provision Policy</label>
+          <textarea rows="2" oninput="setPath('sec10.ppePolicyNote', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.ppePolicyNote)}</textarea>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-navy-800">PPE Issuance Matrix by Area / Role</h3>
+            <button onclick="addArrRow('sec10.ppeMatrix', { id: genId('p'), role: '', ppe: '', frequency: '' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Role</button>
+          </div>
+          ${rows}
+        </div>
+      `;
+    }
+
+    // --- ITEM 11: SAFETY SIGNAGES ---
+    function renderStep11Signages() {
+      const s = data.sec11;
+      const rows = s.signages
+        .map(
+          (sg, i) => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="flex items-center gap-2 cursor-pointer flex-shrink-0">
+              <input type="checkbox" ${sg.installed ? 'checked' : ''} onchange="setArrField('sec11.signages', ${i}, 'installed', this.checked)" class="w-4 h-4 rounded text-navy-700 cursor-pointer" />
+              <span class="text-[11px] font-bold ${sg.installed ? 'text-emerald-700' : 'text-amber-700'}">${sg.installed ? 'Posted' : 'Planned'}</span>
+            </label>
+            <input type="text" value="${esc(sg.label)}" oninput="setArrField('sec11.signages', ${i}, 'label', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+            <input type="text" value="${esc(sg.location)}" placeholder="Location" oninput="setArrField('sec11.signages', ${i}, 'location', this.value)" class="sm:w-44 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <button onclick="removeArrRow('sec11.signages', ${i})" class="px-2 text-red-600 font-bold cursor-pointer">&times;</button>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-extrabold text-navy-800">Mandatory Workplace Safety Signages</h3>
+          <button onclick="addArrRow('sec11.signages', { id: genId('sg'), label: '', location: '', installed: true })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Signage</button>
+        </div>
+        <div class="space-y-2">${rows}</div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Signage Standards &amp; Inspection Notes</label>
+          <textarea rows="2" oninput="setPath('sec11.additionalNotes', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.additionalNotes)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 12: DUST, TEMPORARY STRUCTURES, LIFTING, ELECTRICAL/MECHANICAL/COMMS ---
+    function renderStep12DustLiftingSystems() {
+      const s = data.sec12;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Dust, Frost, Condensation &amp; NMIS Sanitation Control</label>
+          <textarea rows="3" oninput="setPath('sec12.dustFrostSanitation', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.dustFrostSanitation)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Temporary Structures, Racking &amp; Pallet Stacking</label>
+          <textarea rows="3" oninput="setPath('sec12.tempStructuresRacking', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.tempStructuresRacking)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Lifting Operations, Electric Forklifts &amp; Pallet Jacks</label>
+          <textarea rows="3" oninput="setPath('sec12.liftingForklifts', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.liftingForklifts)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Operation of Electrical, Mechanical (Refrigeration) &amp; Communications Systems</label>
+          <textarea rows="3" oninput="setPath('sec12.electricalMechanicalComms', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.electricalMechanicalComms)}</textarea>
+        </div>
+      `;
+    }
+
+    // --- ITEM 13: WELFARE FACILITIES ---
+    function renderStep13Welfare() {
+      const rows = data.sec13.welfareChecklist
+        .map(
+          (w, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="flex items-center gap-2 flex-1 cursor-pointer">
+              <input type="checkbox" ${w.available ? 'checked' : ''} onchange="setArrField('sec13.welfareChecklist', ${i}, 'available', this.checked)" class="w-4 h-4 rounded text-navy-700 cursor-pointer" />
+              <span class="text-xs font-semibold text-slate-800">${esc(w.facility)}</span>
+            </label>
+            <input type="text" value="${esc(w.remarks)}" placeholder="Remarks" oninput="setArrField('sec13.welfareChecklist', ${i}, 'remarks', this.value)" class="sm:w-56 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+        `
+        )
+        .join('');
+      return `
+        <div class="text-xs text-slate-600">Verify available worker welfare facilities in compliance with DOLE DO 252-25 and NMIS standards:</div>
+        <div class="space-y-2">${rows}</div>
+      `;
+    }
+
+    // --- ITEM 14: EMERGENCY & DISASTER PREPAREDNESS ---
+    function renderStep14Emergency() {
+      const s = data.sec14;
+      const dcgRows = s.dcg
+        .map(
+          (d, i) => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" value="${esc(d.role)}" placeholder="DCG Role" oninput="setArrField('sec14.dcg', ${i}, 'role', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+              <input type="text" value="${esc(d.name)}" placeholder="Assigned Person Name" oninput="setArrField('sec14.dcg', ${i}, 'name', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="text" value="${esc(d.contact)}" placeholder="Contact No." oninput="setArrField('sec14.dcg', ${i}, 'contact', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <input type="text" value="${esc(d.duties)}" placeholder="Core Emergency Duties" oninput="setArrField('sec14.dcg', ${i}, 'duties', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">BFP (Fire) Hotline *</label>
+            <input type="text" value="${esc(s.hotlines.bfp)}" placeholder="e.g., (075) XXX-XXXX / 911" oninput="setPath('sec14.hotlines.bfp', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">PNP (Police) Hotline</label>
+            <input type="text" value="${esc(s.hotlines.pnp)}" placeholder="Local Police Hotline" oninput="setPath('sec14.hotlines.pnp', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Partner Hospital / Ambulance</label>
+            <input type="text" value="${esc(s.hotlines.hospital)}" placeholder="ER / Ambulance Hotline" oninput="setPath('sec14.hotlines.hospital', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">DOLE Regional / Field Office</label>
+            <input type="text" value="${esc(s.hotlines.dole)}" placeholder="e.g., DOLE Region 1 Field Office" oninput="setPath('sec14.hotlines.dole', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Designated Upwind Assembly Area *</label>
+            <input type="text" value="${esc(s.assemblyArea)}" placeholder="e.g., Front Gate Open Parking Area (North / Upwind)" oninput="setPath('sec14.assemblyArea', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-3 border-t border-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-navy-800">Disaster Control Group (DCG)</h3>
+            <button onclick="addArrRow('sec14.dcg', { id: genId('d'), role: '', name: '', contact: '', duties: '' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Team</button>
+          </div>
+          ${dcgRows}
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-200">
+          <h3 class="text-sm font-extrabold text-navy-800">Emergency Response Protocols</h3>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Freezer Entrapment (-18°C)</label>
+            <textarea rows="2" oninput="setPath('sec14.protocols.entrapment', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.protocols.entrapment)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Ammonia / Refrigerant Leak (Upwind Evacuation)</label>
+            <textarea rows="2" oninput="setPath('sec14.protocols.refrigerant', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.protocols.refrigerant)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Fire &amp; Electrical Emergency</label>
+            <textarea rows="2" oninput="setPath('sec14.protocols.fire', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.protocols.fire)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Earthquake Response</label>
+            <textarea rows="2" oninput="setPath('sec14.protocols.earthquake', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.protocols.earthquake)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Power Outage / Cold-Chain Business Continuity</label>
+            <textarea rows="2" oninput="setPath('sec14.protocols.powerOutage', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.protocols.powerOutage)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Quarterly Emergency Drill Schedule</label>
+            <textarea rows="2" oninput="setPath('sec14.drillSchedule', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.drillSchedule)}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ITEM 15: SOLID WASTE MANAGEMENT ---
+    function renderStep15SolidWaste() {
+      const s = data.sec15;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Biodegradable &amp; Condemned Meat Waste (RA 9003 &amp; NMIS)</label>
+          <textarea rows="3" oninput="setPath('sec15.biodegradableMeat', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.biodegradableMeat)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Recyclable Packaging (Cardboard, Shrink Wrap, Straps)</label>
+          <textarea rows="2" oninput="setPath('sec15.recyclables', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.recyclables)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Residual Waste</label>
+          <textarea rows="2" oninput="setPath('sec15.residual', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.residual)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Hazardous Waste (Lamps, Used Compressor Oil, Batteries)</label>
+          <textarea rows="3" oninput="setPath('sec15.hazardousWaste', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.hazardousWaste)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">DENR / LGU Accredited Waste Hauler Name (Optional)</label>
+          <input type="text" value="${esc(s.accreditedHauler)}" placeholder="Enter accredited hauler / TSD facility name" oninput="setPath('sec15.accreditedHauler', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+      `;
+    }
+
+    // --- ITEM 16: REPORTORIAL REQUIREMENTS ---
+    function renderStep16Reportorial() {
+      const rows = data.sec16.doleReports
+        .map(
+          (r, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="text-xs font-bold text-slate-900">${esc(r.report)}</span>
+              <span class="text-[11px] font-bold text-navy-700 bg-navy-50 px-2 py-0.5 rounded-md border border-navy-200">${esc(r.frequency)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">Destination: ${esc(r.destination)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${esc(r.assignedTo)}" placeholder="Assigned Person" oninput="setArrField('sec16.doleReports', ${i}, 'assignedTo', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input type="date" value="${esc(r.lastFiled)}" oninput="setArrField('sec16.doleReports', ${i}, 'lastFiled', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+      return `
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <strong>Important DOLE Reminder:</strong> Monthly WAIR must be filed on or before the <strong>30th of every month even with zero accidents</strong>.
+        </div>
+        <div class="space-y-2.5">${rows}</div>
+      `;
+    }
+
+    // --- ITEM 17: CONTROL & MANAGEMENT OF HAZARDS ---
+    function renderStep17ControlSummary() {
+      const s = data.sec17;
+      return `
+        <div>
+          <label class="block text-xs font-extrabold text-navy-800 uppercase mb-1">Hierarchy of Controls Summary (Refer to Item 2.a HIRAC)</label>
+          <textarea rows="4" oninput="setPath('sec17.hierarchySummary', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed">${esc(s.hierarchySummary)}</textarea>
+        </div>
+        <div class="space-y-2.5 pt-2 border-t border-slate-200">
+          <h3 class="text-sm font-extrabold text-navy-800">Phased Implementation Timeline</h3>
+          <div>
+            <label class="block text-[11px] font-bold text-red-700 uppercase mb-1">Within 1 Week (Immediate)</label>
+            <textarea rows="2" oninput="setPath('sec17.week1', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.week1)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-amber-700 uppercase mb-1">Within 2 Weeks</label>
+            <textarea rows="2" oninput="setPath('sec17.week2', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.week2)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-navy-700 uppercase mb-1">Within 2–4 Weeks</label>
+            <textarea rows="3" oninput="setPath('sec17.weeks2to4', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.weeks2to4)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-700 uppercase mb-1">Within 30–60 Days</label>
+            <textarea rows="3" oninput="setPath('sec17.days30to60', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${esc(s.days30to60)}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ITEM 18: PROHIBITED ACTS & PENALTIES ---
+    function renderStep18Penalties() {
+      const rows = data.sec18.penalties
+        .map(
+          (pn, i) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex gap-2">
+              <input type="text" value="${esc(pn.violation)}" placeholder="Prohibited Act / OSH Violation" oninput="setArrField('sec18.penalties', ${i}, 'violation', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+              <button onclick="removeArrRow('sec18.penalties', ${i})" class="px-2 text-red-600 font-bold cursor-pointer">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input type="text" value="${esc(pn.o1)}" placeholder="1st Offense" oninput="setArrField('sec18.penalties', ${i}, 'o1', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]" />
+              <input type="text" value="${esc(pn.o2)}" placeholder="2nd Offense" oninput="setArrField('sec18.penalties', ${i}, 'o2', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]" />
+              <input type="text" value="${esc(pn.o3)}" placeholder="3rd Offense" oninput="setArrField('sec18.penalties', ${i}, 'o3', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]" />
+              <input type="text" value="${esc(pn.o4)}" placeholder="4th Offense" oninput="setArrField('sec18.penalties', ${i}, 'o4', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-extrabold text-navy-800">Progressive Discipline Schedule (1st to 4th Offense)</h3>
+          <button onclick="addArrRow('sec18.penalties', { id: genId('pn'), violation: '', o1: 'Verbal / Written Warning', o2: 'Written Reprimand / Retraining', o3: '1–3 Days Suspension', o4: 'Dismissal (subject to due process)' })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Rule</button>
+        </div>
+        <div class="space-y-2.5">${rows}</div>
+      `;
+    }
+
+    // --- ITEM 19: ANNUAL OSH COST / BUDGET ---
+    function renderStep19Budget() {
+      const rows = data.sec19.budgetItems
+        .map((b, i) => {
+          const lineTotal = (Number(b.qty) || 0) * (Number(b.unitCost) || 0);
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex gap-2 items-center">
+                <input type="text" value="${esc(b.item)}" placeholder="Budget Category" oninput="setArrField('sec19.budgetItems', ${i}, 'item', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+                <button onclick="removeArrRow('sec19.budgetItems', ${i})" class="px-2 text-red-600 font-bold cursor-pointer">&times;</button>
+              </div>
+              <input type="text" value="${esc(b.description)}" placeholder="Particulars / Description" oninput="setArrField('sec19.budgetItems', ${i}, 'description', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500">Qty</label>
+                  <input type="number" min="0" value="${esc(b.qty)}" oninput="setArrField('sec19.budgetItems', ${i}, 'qty', Number(this.value)); updateBudgetTotalsUI();" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500">Unit Cost (₱)</label>
+                  <input type="number" min="0" step="100" value="${esc(b.unitCost)}" oninput="setArrField('sec19.budgetItems', ${i}, 'unitCost', Number(this.value)); updateBudgetTotalsUI();" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+                </div>
+                <div class="text-right">
+                  <label class="block text-[10px] font-bold uppercase text-slate-500">Subtotal</label>
+                  <div id="budgetLineTotal-${i}" class="text-xs font-extrabold text-navy-800 py-1.5">${formatPHP(lineTotal)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-extrabold text-navy-800">Annual Company OSH Budget (PHP)</h3>
+          <button onclick="addArrRow('sec19.budgetItems', { id: genId('b'), item: '', description: '', qty: 1, unitCost: 0 })" class="px-3 py-1 rounded-xl text-xs font-bold bg-navy-50 text-navy-700 border border-navy-200 cursor-pointer">+ Add Budget Item</button>
+        </div>
+        <div class="space-y-2.5">${rows}</div>
+        <div class="p-4 rounded-xl bg-navy-800 text-white flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider">Estimated Total Annual OSH Cost</span>
+          <span id="budgetGrandTotal" class="text-lg font-extrabold text-emerald-300">₱0.00</span>
+        </div>
+      `;
+    }
+
+    function updateBudgetTotalsUI() {
+      let grand = 0;
+      data.sec19.budgetItems.forEach((b, i) => {
+        const sub = (Number(b.qty) || 0) * (Number(b.unitCost) || 0);
+        grand += sub;
+        const el = document.getElementById(`budgetLineTotal-${i}`);
+        if (el) el.textContent = formatPHP(sub);
+      });
+      const grandEl = document.getElementById('budgetGrandTotal');
+      if (grandEl) grandEl.textContent = formatPHP(grand);
+    }
+
+    // --- STEP 20: OFFICIAL SIGNATORIES ---
+    function renderStep20Signatories() {
+      const s = data.signatories;
+      return `
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+          <strong>Ready to Export!</strong> Fill in the official signatories below, then click <strong>Export Word (.doc)</strong> or <strong>Print / Save PDF</strong> in the top bar for signing and DOLE submission.
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-navy-800">Prepared By (Safety Officer)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" value="${esc(s.preparedName)}" placeholder="Full Name *" oninput="setPath('signatories.preparedName', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="text" value="${esc(s.preparedTitle)}" placeholder="Designation" oninput="setPath('signatories.preparedTitle', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="text" value="${esc(s.preparedCertNo)}" placeholder="BOSH Certificate No." oninput="setPath('signatories.preparedCertNo', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="date" value="${esc(s.preparedDate)}" oninput="setPath('signatories.preparedDate', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-navy-800">Approved By (Employer / Owner / General Manager)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" value="${esc(s.approvedName)}" placeholder="Full Name *" oninput="setPath('signatories.approvedName', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="text" value="${esc(s.approvedTitle)}" placeholder="Designation" oninput="setPath('signatories.approvedTitle', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="date" value="${esc(s.approvedDate)}" oninput="setPath('signatories.approvedDate', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-navy-800">Conformed By (Employees' / Workers' Representative)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" value="${esc(s.conformedName)}" placeholder="Full Name *" oninput="setPath('signatories.conformedName', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="text" value="${esc(s.conformedTitle)}" placeholder="Designation" oninput="setPath('signatories.conformedTitle', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <input type="date" value="${esc(s.conformedDate)}" oninput="setPath('signatories.conformedDate', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. DATA MUTATION HANDLERS
+    // =========================================================================
+    function setPath(path, val) {
+      const keys = path.split('.');
+      let obj = data;
+      for (let i = 0; i < keys.length - 1; i++) obj = obj[keys[i]];
+      obj[keys[keys.length - 1]] = val;
+      saveToStorage();
+      updateReadinessUI();
+      renderNav();
+      renderLivePreview();
+    }
+
+    function setArrField(arrPath, idx, field, val) {
+      const keys = arrPath.split('.');
+      let arr = data;
+      for (const k of keys) arr = arr[k];
+      if (arr && arr[idx]) {
+        arr[idx][field] = val;
+        saveToStorage();
+        updateReadinessUI();
+        renderNav();
+        renderLivePreview();
+      }
+    }
+
+    function addArrRow(arrPath, newObj) {
+      const keys = arrPath.split('.');
+      let arr = data;
+      for (const k of keys) arr = arr[k];
+      if (Array.isArray(arr)) {
+        arr.push(newObj);
+        saveToStorage();
+        renderActiveForm();
+        renderLivePreview();
+      }
+    }
+
+    function removeArrRow(arrPath, idx) {
+      const keys = arrPath.split('.');
+      let arr = data;
+      for (const k of keys) arr = arr[k];
+      if (Array.isArray(arr)) {
+        arr.splice(idx, 1);
+        saveToStorage();
+        renderActiveForm();
+        renderLivePreview();
+      }
+    }
+
+    // =========================================================================
+    // 8. HIRAC MODAL CRUD
+    // =========================================================================
+    function openHiracModal(id = null) {
+      const modal = document.getElementById('hiracModal');
+      const title = document.getElementById('hiracModalTitle');
+      if (id) {
+        const h = data.sec2.hirac.find((x) => x.id === id);
+        if (!h) return;
+        title.textContent = 'Edit HIRAC Hazard Row';
+        document.getElementById('hmId').value = h.id;
+        document.getElementById('hmCategory').value = h.category;
+        document.getElementById('hmArea').value = h.area;
+        document.getElementById('hmHazard').value = h.hazard;
+        document.getElementById('hmEffects').value = h.effects;
+        document.getElementById('hmProb').value = String(h.prob);
+        document.getElementById('hmSev').value = String(h.sev);
+        document.getElementById('hmEng').value = h.engineering;
+        document.getElementById('hmAdmin').value = h.admin;
+        document.getElementById('hmPpe').value = h.ppe;
+        document.getElementById('hmDue').value = h.dueDate;
+      } else {
+        title.textContent = 'Add New HIRAC Hazard Row';
+        document.getElementById('hmId').value = '';
+        document.getElementById('hmCategory').value = 'Safety';
+        document.getElementById('hmArea').value = '';
+        document.getElementById('hmHazard').value = '';
+        document.getElementById('hmEffects').value = '';
+        document.getElementById('hmProb').value = '2';
+        document.getElementById('hmSev').value = '2';
+        document.getElementById('hmEng').value = '';
+        document.getElementById('hmAdmin').value = '';
+        document.getElementById('hmPpe').value = '';
+        document.getElementById('hmDue').value = 'Within 30 days';
+      }
+      updateHiracModalRisk();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHiracModal() {
+      const modal = document.getElementById('hiracModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateHiracModalRisk() {
+      const p = Number(document.getElementById('hmProb').value);
+      const s = Number(document.getElementById('hmSev').value);
+      const { score, level } = calcRisk(p, s);
+      const el = document.getElementById('hmRiskPreview');
+      const cls =
+        level === 'HIGH'
+          ? 'bg-red-100 text-red-800 border-red-200'
+          : level === 'MEDIUM'
+          ? 'bg-amber-100 text-amber-800 border-amber-200'
+          : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      el.className = `inline-block px-3 py-1 rounded-lg text-xs font-extrabold border ${cls}`;
+      el.textContent = `Score ${score} • ${level}`;
+    }
+
+    function saveHiracModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('hmId').value;
+      const item = {
+        id: id || genId('hz'),
+        category: document.getElementById('hmCategory').value,
+        area: document.getElementById('hmArea').value.trim(),
+        hazard: document.getElementById('hmHazard').value.trim(),
+        effects: document.getElementById('hmEffects').value.trim(),
+        prob: Number(document.getElementById('hmProb').value),
+        sev: Number(document.getElementById('hmSev').value),
+        engineering: document.getElementById('hmEng').value.trim(),
+        admin: document.getElementById('hmAdmin').value.trim(),
+        ppe: document.getElementById('hmPpe').value.trim() || 'N/A',
+        dueDate: document.getElementById('hmDue').value.trim(),
+      };
+      if (id) {
+        const idx = data.sec2.hirac.findIndex((x) => x.id === id);
+        if (idx !== -1) data.sec2.hirac[idx] = item;
+        showToast('HIRAC hazard updated.', 'success');
+      } else {
+        data.sec2.hirac.push(item);
+        showToast('New HIRAC hazard added.', 'success');
+      }
+      saveToStorage();
+      closeHiracModal();
+      renderActiveForm();
+      renderLivePreview();
+    }
+
+    function confirmDeleteHirac(id) {
+      const h = data.sec2.hirac.find((x) => x.id === id);
+      if (!h) return;
+      openConfirmModal('Delete HIRAC Row?', `Remove "${h.hazard}" from Item 2.a HIRAC?`, 'Delete', () => {
+        data.sec2.hirac = data.sec2.hirac.filter((x) => x.id !== id);
+        saveToStorage();
+        renderActiveForm();
+        renderLivePreview();
+        showToast('HIRAC row deleted.', 'info');
+      });
+    }
+
+    // =========================================================================
+    // 9. OFFICIAL 19-ITEM DOLE DO 252-25 DOCUMENT HTML GENERATOR
+    // =========================================================================
+    function buildOfficialDocumentHTML() {
+      const p = data.profile;
+      const hc = getHeadcountStats();
+      const blank = '<span style="color:#94a3b8;font-style:italic;">[To be filled]</span>';
+      const val = (v) => (v && String(v).trim() ? esc(v) : blank);
+
+      const hiracRows = data.sec2.hirac
+        .map((h, i) => {
+          const { score, level } = calcRisk(h.prob, h.sev);
+          const bCls = level === 'HIGH' ? 'badge-high' : level === 'MEDIUM' ? 'badge-med' : 'badge-low';
+          return `
+            <tr>
+              <td style="text-align:center;font-weight:bold;">${i + 1}</td>
+              <td><strong>${esc(h.category)}</strong><br/>${esc(h.area)}</td>
+              <td><strong>${esc(h.hazard)}</strong><br/><span style="color:#475569;">Effects: ${esc(h.effects)}</span></td>
+              <td style="text-align:center;">P${h.prob} &times; S${h.sev} = <strong>${score}</strong><br/><span class="${bCls}">${level}</span></td>
+              <td>
+                <strong>Eng:</strong> ${esc(h.engineering)}<br/>
+                <strong>Admin:</strong> ${esc(h.admin)}<br/>
+                <strong>PPE:</strong> ${esc(h.ppe)}
+              </td>
+              <td>${esc(h.dueDate)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const committeeRows = data.sec5.committee
+        .map((c) => `<tr><td><strong>${esc(c.role)}</strong></td><td>${val(c.name)}</td><td>${val(c.position)}</td></tr>`)
+        .join('');
+
+      const soRows = data.sec6.safetyOfficers
+        .map((s) => `<tr><td>${val(s.name)}</td><td><strong>${esc(s.level)}</strong></td><td>${val(s.certNo)}</td><td>${val(s.dateIssued)}</td></tr>`)
+        .join('');
+
+      const faRows = data.sec6.firstAiders
+        .map((f) => `<tr><td>${val(f.name)}</td><td>${val(f.certNo)}</td><td>${val(f.validity)}</td><td>${val(f.area)}</td></tr>`)
+        .join('');
+
+      const trRows = data.sec7.continuingTraining
+        .map((t) => `<tr><td><strong>${val(t.course)}</strong></td><td>${val(t.participants)}</td><td>${val(t.schedule)}</td><td>${val(t.provider)}</td></tr>`)
+        .join('');
+
+      const ppeRows = data.sec10.ppeMatrix
+        .map((r) => `<tr><td><strong>${val(r.role)}</strong></td><td>${val(r.ppe)}</td><td>${val(r.frequency)}</td><td>100% Free of Charge</td></tr>`)
+        .join('');
+
+      const signRows = data.sec11.signages
+        .map((sg) => `<tr><td style="text-align:center;font-weight:bold;">${sg.installed ? '&#10003; Posted' : '&#9744; Planned'}</td><td><strong>${esc(sg.label)}</strong></td><td>${esc(sg.location)}</td></tr>`)
+        .join('');
+
+      const wfRows = data.sec13.welfareChecklist
+        .map((w) => `<tr><td style="text-align:center;font-weight:bold;">${w.available ? '&#10003; Available' : '&#9744; Planned'}</td><td>${esc(w.facility)}</td><td>${esc(w.remarks || '—')}</td></tr>`)
+        .join('');
+
+      const dcgRows = data.sec14.dcg
+        .map((d) => `<tr><td><strong>${val(d.role)}</strong></td><td>${val(d.name)}</td><td>${val(d.contact)}</td><td>${esc(d.duties)}</td></tr>`)
+        .join('');
+
+      const doleRows = data.sec16.doleReports
+        .map((r) => `<tr><td><strong>${esc(r.report)}</strong></td><td>${esc(r.frequency)}</td><td>${esc(r.destination)}</td><td>${val(r.assignedTo)}</td><td>${r.lastFiled ? esc(r.lastFiled) : '—'}</td></tr>`)
+        .join('');
+
+      const penRows = data.sec18.penalties
+        .map((pn) => `<tr><td><strong>${esc(pn.violation)}</strong></td><td>${esc(pn.o1)}</td><td>${esc(pn.o2)}</td><td>${esc(pn.o3)}</td><td>${esc(pn.o4)}</td></tr>`)
+        .join('');
+
+      let grandTotal = 0;
+      const budgetRows = data.sec19.budgetItems
+        .map((b) => {
+          const sub = (Number(b.qty) || 0) * (Number(b.unitCost) || 0);
+          grandTotal += sub;
+          return `
+            <tr>
+              <td><strong>${val(b.item)}</strong></td>
+              <td>${esc(b.description)}</td>
+              <td style="text-align:center;">${Number(b.qty) || 0}</td>
+              <td style="text-align:right;">${formatPHP(b.unitCost)}</td>
+              <td style="text-align:right;font-weight:bold;">${formatPHP(sub)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const sig = data.signatories;
+
+      return `
+        <!-- OFFICIAL HEADER -->
+        <div class="doc-header">
+          <h1>OCCUPATIONAL SAFETY AND HEALTH (OSH) PROGRAM</h1>
+          <div class="doc-company">${val(p.companyName)}</div>
+          <div class="doc-sub">In Compliance with Republic Act No. 11058 and DOLE Department Order No. 252, Series of 2025 (Revised IRR) &amp; NMIS Standards</div>
+        </div>
+
+        <!-- COMPANY PROFILE TABLE -->
+        <table>
+          <tr><th style="width:26%;">Company Name</th><td style="width:24%;"><strong>${val(p.companyName)}</strong></td><th style="width:24%;">Risk Classification</th><td style="width:26%;"><strong>${esc(p.riskClassification)}</strong></td></tr>
+          <tr><th>Complete Address</th><td colspan="3">${val(p.address)}</td></tr>
+          <tr><th>Contact No. / Email</th><td>${val(p.contactNumber)} / ${val(p.email)}</td><th>Date Prepared / Effectivity</th><td>${val(p.datePrepared)} / ${val(p.effectivityDate)}</td></tr>
+          <tr><th>Nature of Business</th><td colspan="3">${val(p.natureOfBusiness)}</td></tr>
+          <tr><th>High-Risk Basis</th><td colspan="3">${esc(p.riskJustification)}</td></tr>
+          <tr><th>Total Workers On-Site</th><td colspan="3"><strong>${hc.total} Workers</strong> (Male Regular: ${hc.m} | Female Regular: ${hc.f} | Contractors/Agency: ${hc.c})</td></tr>
+          <tr><th>DOLE DO 252-25 Statutory Tier</th><td colspan="3"><strong>SO:</strong> ${esc(hc.soTier)} &bull; <strong>First Aid:</strong> ${esc(hc.firstAidersReq)} &bull; <strong>Committee:</strong> ${esc(hc.committeeReq)}</td></tr>
+        </table>
+
+        <!-- ITEM 1 -->
+        <h2>1. Company Commitment to Comply with OSH Requirements</h2>
+        <div class="box-policy">${nl2br(data.sec1.policyText)}</div>
+        <p style="margin-top:8px;"><strong>Signed:</strong> ____________________________ &nbsp;&nbsp; <strong>${val(data.sec1.signatoryName)}</strong>, ${esc(data.sec1.signatoryTitle)}</p>
+
+        <!-- ITEM 2 -->
+        <h2>2. General Safety and Health Programs</h2>
+        <h3>2.a. Safety and Health Hazard Identification, Risk Assessment and Control (HIRAC)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:4%;text-align:center;">#</th>
+              <th style="width:14%;">Category &amp; Area</th>
+              <th style="width:25%;">Identified Hazard &amp; Effects</th>
+              <th style="width:11%;text-align:center;">Risk (P&times;S)</th>
+              <th style="width:36%;">Controls (Engineering / Admin / PPE)</th>
+              <th style="width:10%;">Due Date</th>
+            </tr>
+          </thead>
+          <tbody>${hiracRows}</tbody>
+        </table>
+        <h3>2.b. Medical Surveillance</h3>
+        <p>${nl2br(data.sec2.medicalSurveillance)}</p>
+        <h3>2.c. First Aid and Emergency Medical Services</h3>
+        <p>${nl2br(data.sec2.firstAidEMS)}</p>
+
+        <!-- ITEM 3 -->
+        <h2>3. Promotion of Drug-Free Workplace, Mental Health Services in the Workplace, and Healthy Lifestyle</h2>
+        <h3>3.a. Drug-Free Workplace Program (RA 9165)</h3>
+        <p>${nl2br(data.sec3.drugFree)}</p>
+        <h3>3.b. Mental Health Services in the Workplace (RA 11036 / DOLE DO 208-20 &amp; DO 252-25)</h3>
+        <p>${nl2br(data.sec3.mentalHealth)}</p>
+        <h3>3.c. Healthy Lifestyle &amp; Ergonomics Program</h3>
+        <p>${nl2br(data.sec3.healthyLifestyle)}</p>
+
+        <!-- ITEM 4 -->
+        <h2>4. Prevention and Control of HIV-AIDS, Tuberculosis, and Hepatitis B</h2>
+        <h3>4.a. HIV-AIDS Prevention and Control (RA 8504 / RA 11166)</h3>
+        <p>${nl2br(data.sec4.hivAids)}</p>
+        <h3>4.b. Tuberculosis (TB) Prevention and Control (EO 187, s. 2003)</h3>
+        <p>${nl2br(data.sec4.tuberculosis)}</p>
+        <h3>4.c. Hepatitis B Prevention and Control (DOLE Advisory No. 05, s. 2010)</h3>
+        <p>${nl2br(data.sec4.hepatitisB)}</p>
+
+        <!-- ITEM 5 -->
+        <h2>5. Composition and Duties of the Occupational Safety and Health (OSH) Committee</h2>
+        <table>
+          <thead><tr><th style="width:42%;">OSH Committee Role</th><th style="width:32%;">Full Name</th><th style="width:26%;">Position / Department</th></tr></thead>
+          <tbody>${committeeRows}</tbody>
+        </table>
+        <p><strong>Meeting Schedule:</strong> ${esc(data.sec5.meetingSchedule)}</p>
+        <p><strong>Duties &amp; Functions:</strong><br/>${nl2br(data.sec5.duties)}</p>
+
+        <!-- ITEM 6 -->
+        <h2>6. OSH Personnel and Facilities</h2>
+        <h3>6.a. Designated Safety Officer(s)</h3>
+        <table>
+          <thead><tr><th>Full Name</th><th>Level</th><th>BOSH / COSH Cert. No.</th><th>Date Issued / Validity</th></tr></thead>
+          <tbody>${soRows}</tbody>
+        </table>
+        <h3>6.b. Certified First Aider(s)</h3>
+        <table>
+          <thead><tr><th>Full Name</th><th>PRC / DOLE Cert. No.</th><th>Validity</th><th>Assigned Area</th></tr></thead>
+          <tbody>${faRows}</tbody>
+        </table>
+        <h3>6.c. Occupational Health (OH) Personnel &amp; Partner Hospital</h3>
+        <table>
+          <tr><th style="width:26%;">OH Nurse / Physician</th><td style="width:24%;">${val(data.sec6.ohPersonnel.name)}</td><th style="width:24%;">PRC License No.</th><td style="width:26%;">${val(data.sec6.ohPersonnel.prcLicense)}</td></tr>
+          <tr><th>Partner Hospital / Clinic</th><td colspan="3">${val(data.sec6.ohPersonnel.partnerHospital)}</td></tr>
+          <tr><th>Distance / Travel Time</th><td>${val(data.sec6.ohPersonnel.distanceTravelTime)}</td><th>MOA Validity</th><td>${val(data.sec6.ohPersonnel.moaValidity)}</td></tr>
+        </table>
+        <p><strong>Clinic / First-Aid Facilities:</strong> ${nl2br(data.sec6.clinicFacilities)}</p>
+
+        <!-- ITEM 7 -->
+        <h2>7. Safety and Health Promotion, Training, and Education</h2>
+        <h3>7.a. Orientation of All Workers on OSH</h3>
+        <p>${nl2br(data.sec7.orientation8hr)}</p>
+        <h3>7.b. Conduct of Risk Assessment, Evaluation, and Control</h3>
+        <p>${nl2br(data.sec7.riskAssessmentReview)}</p>
+        <h3>7.c. Continuing Training on OSH for OSH Personnel</h3>
+        <table>
+          <thead><tr><th>Course / Training Title</th><th>Participants</th><th>Schedule</th><th>Provider</th></tr></thead>
+          <tbody>${trRows}</tbody>
+        </table>
+        <h3>7.d. Work Permit System</h3>
+        <p>${nl2br(data.sec7.workPermitSystem)}</p>
+
+        <!-- ITEM 8 -->
+        <h2>8. Toolbox / Safety Meetings and Job Safety Analysis (JSA)</h2>
+        <h3>8.a. Daily Pre-Shift Toolbox / Safety Meetings</h3>
+        <p>${nl2br(data.sec8.toolboxMeetings)}</p>
+        <h3>8.b. Job Safety Analysis (JSA)</h3>
+        <p>${nl2br(data.sec8.jsaProcedures)}</p>
+
+        <!-- ITEM 9 -->
+        <h2>9. Accident / Incident / Illness Investigation, Recording, and Reporting</h2>
+        <p><strong>Investigation Protocol:</strong> ${nl2br(data.sec9.investigationProtocol)}</p>
+        <p><strong>Recording &amp; Retention:</strong> ${nl2br(data.sec9.recordingRetention)}</p>
+        <p><strong>DOLE Reporting Protocol:</strong> ${nl2br(data.sec9.reportingProtocol)}</p>
+
+        <!-- ITEM 10 -->
+        <h2>10. Personal Protective Equipment (PPE)</h2>
+        <p>${nl2br(data.sec10.ppePolicyNote)}</p>
+        <table>
+          <thead><tr><th style="width:24%;">Area / Job Role</th><th style="width:42%;">Required PPE</th><th style="width:20%;">Inspection / Replacement</th><th style="width:14%;">Provision</th></tr></thead>
+          <tbody>${ppeRows}</tbody>
+        </table>
+
+        <!-- ITEM 11 -->
+        <h2>11. Safety Signages</h2>
+        <table>
+          <thead><tr><th style="width:15%;text-align:center;">Status</th><th style="width:55%;">Safety Signage</th><th style="width:30%;">Location</th></tr></thead>
+          <tbody>${signRows}</tbody>
+        </table>
+        <p>${esc(data.sec11.additionalNotes)}</p>
+
+        <!-- ITEM 12 -->
+        <h2>12. Dust Control and Management, Temporary Structures, Lifting, and Operation of Electrical, Mechanical &amp; Communications Systems</h2>
+        <table>
+          <tr><th style="width:28%;">Dust, Frost &amp; NMIS Sanitation</th><td>${nl2br(data.sec12.dustFrostSanitation)}</td></tr>
+          <tr><th>Temporary Structures &amp; Racking</th><td>${nl2br(data.sec12.tempStructuresRacking)}</td></tr>
+          <tr><th>Lifting, Forklifts &amp; Pallet Jacks</th><td>${nl2br(data.sec12.liftingForklifts)}</td></tr>
+          <tr><th>Electrical, Mechanical &amp; Comms</th><td>${nl2br(data.sec12.electricalMechanicalComms)}</td></tr>
+        </table>
+
+        <!-- ITEM 13 -->
+        <h2>13. Welfare Facilities</h2>
+        <table>
+          <thead><tr><th style="width:16%;text-align:center;">Status</th><th style="width:48%;">Welfare Facility</th><th style="width:36%;">Remarks</th></tr></thead>
+          <tbody>${wfRows}</tbody>
+        </table>
+
+        <!-- ITEM 14 -->
+        <h2>14. Emergency and Disaster Preparedness and Response Plan</h2>
+        <table>
+          <tr><th style="width:24%;">BFP (Fire) Hotline</th><td style="width:26%;">${val(data.sec14.hotlines.bfp)}</td><th style="width:24%;">PNP (Police) Hotline</th><td style="width:26%;">${val(data.sec14.hotlines.pnp)}</td></tr>
+          <tr><th>Partner Hospital / Ambulance</th><td>${val(data.sec14.hotlines.hospital)}</td><th>DOLE Office</th><td>${val(data.sec14.hotlines.dole)}</td></tr>
+          <tr><th>Upwind Assembly Area</th><td colspan="3"><strong>${val(data.sec14.assemblyArea)}</strong></td></tr>
+        </table>
+        <h3>14.a. Disaster Control Group (DCG)</h3>
+        <table>
+          <thead><tr><th>DCG Role</th><th>Assigned Personnel</th><th>Contact No.</th><th>Core Duties</th></tr></thead>
+          <tbody>${dcgRows}</tbody>
+        </table>
+        <h3>14.b. Site-Specific Emergency Response Protocols</h3>
+        <table>
+          <tr><th style="width:26%;">Freezer Entrapment (-18°C)</th><td>${nl2br(data.sec14.protocols.entrapment)}</td></tr>
+          <tr><th>Ammonia / Refrigerant Leak</th><td>${nl2br(data.sec14.protocols.refrigerant)}</td></tr>
+          <tr><th>Fire &amp; Electrical</th><td>${nl2br(data.sec14.protocols.fire)}</td></tr>
+          <tr><th>Earthquake</th><td>${nl2br(data.sec14.protocols.earthquake)}</td></tr>
+          <tr><th>Power Outage / Cold-Chain</th><td>${nl2br(data.sec14.protocols.powerOutage)}</td></tr>
+          <tr><th>Quarterly Drill Schedule</th><td>${nl2br(data.sec14.drillSchedule)}</td></tr>
+        </table>
+
+        <!-- ITEM 15 -->
+        <h2>15. Solid Waste Management System</h2>
+        <table>
+          <tr><th style="width:28%;">Biodegradable / Condemned Meat</th><td>${nl2br(data.sec15.biodegradableMeat)}</td></tr>
+          <tr><th>Recyclables (Cartons / Wrap)</th><td>${nl2br(data.sec15.recyclables)}</td></tr>
+          <tr><th>Residual Waste</th><td>${nl2br(data.sec15.residual)}</td></tr>
+          <tr><th>Hazardous Waste</th><td>${nl2br(data.sec15.hazardousWaste)}</td></tr>
+          <tr><th>Accredited Hauler / TSD</th><td>${val(data.sec15.accreditedHauler)}</td></tr>
+        </table>
+
+        <!-- ITEM 16 -->
+        <h2>16. Compliance with Reportorial Government Requirements (Refer to Item 9.0)</h2>
+        <table>
+          <thead><tr><th>DOLE Report / Record</th><th>Frequency / Deadline</th><th>Destination</th><th>Assigned To</th><th>Last Filed</th></tr></thead>
+          <tbody>${doleRows}</tbody>
+        </table>
+
+        <!-- ITEM 17 -->
+        <h2>17. Control and Management of Hazards (Refer to Item 2 — HIRAC)</h2>
+        <p>${nl2br(data.sec17.hierarchySummary)}</p>
+        <table>
+          <tr><th style="width:24%;">Phase 1: Within 1 Week</th><td>${nl2br(data.sec17.week1)}</td></tr>
+          <tr><th>Phase 2: Within 2 Weeks</th><td>${nl2br(data.sec17.week2)}</td></tr>
+          <tr><th>Phase 3: Within 2–4 Weeks</th><td>${nl2br(data.sec17.weeks2to4)}</td></tr>
+          <tr><th>Phase 4: Within 30–60 Days</th><td>${nl2br(data.sec17.days30to60)}</td></tr>
+        </table>
+
+        <!-- ITEM 18 -->
+        <h2>18. Prohibited Acts and Penalties for Violations</h2>
+        <table>
+          <thead><tr><th style="width:32%;">Prohibited Act / OSH Violation</th><th style="width:17%;">1st Offense</th><th style="width:17%;">2nd Offense</th><th style="width:17%;">3rd Offense</th><th style="width:17%;">4th Offense</th></tr></thead>
+          <tbody>${penRows}</tbody>
+        </table>
+
+        <!-- ITEM 19 -->
+        <h2>19. Cost of Implementing Company OSH Program</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Budget Category</th>
+              <th style="width:40%;">Particulars / Description</th>
+              <th style="width:8%;text-align:center;">Qty</th>
+              <th style="width:15%;text-align:right;">Unit Cost</th>
+              <th style="width:15%;text-align:right;">Total Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${budgetRows}
+            <tr style="background-color:#0b2e4e;color:#ffffff;font-weight:bold;">
+              <td colspan="4" style="text-align:right;text-transform:uppercase;color:#ffffff;">Estimated Total Annual Company OSH Budget</td>
+              <td style="text-align:right;font-size:13px;color:#ffffff;">${formatPHP(grandTotal)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- OFFICIAL SIGNATORIES BLOCK -->
+        <div class="avoid-break" style="margin-top:18px;">
+          <h2>Official Approval &amp; Adoption</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:33.3%;text-align:center;">Prepared By</th>
+                <th style="width:33.3%;text-align:center;">Approved By</th>
+                <th style="width:33.3%;text-align:center;">Conformed By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center;padding-top:34px;">
+                  <div style="border-top:1px solid #334155;width:85%;margin:0 auto 4px auto;"></div>
+                  <strong>${val(sig.preparedName)}</strong><br/>
+                  <span>${esc(sig.preparedTitle)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">BOSH Cert No.: ${val(sig.preparedCertNo)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">Date: ${val(sig.preparedDate)}</span>
+                </td>
+                <td style="text-align:center;padding-top:34px;">
+                  <div style="border-top:1px solid #334155;width:85%;margin:0 auto 4px auto;"></div>
+                  <strong>${val(sig.approvedName)}</strong><br/>
+                  <span>${esc(sig.approvedTitle)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">${esc(p.companyName)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">Date: ${val(sig.approvedDate)}</span>
+                </td>
+                <td style="text-align:center;padding-top:34px;">
+                  <div style="border-top:1px solid #334155;width:85%;margin:0 auto 4px auto;"></div>
+                  <strong>${val(sig.conformedName)}</strong><br/>
+                  <span>${esc(sig.conformedTitle)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">${esc(p.companyName)}</span><br/>
+                  <span style="font-size:10.5px;color:#475569;">Date: ${val(sig.conformedDate)}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLivePreview() {
+      const html = buildOfficialDocumentHTML();
+      document.getElementById('livePreviewContainer').innerHTML = html;
+      document.getElementById('printArea').innerHTML = html;
+    }
+
+    // =========================================================================
+    // 10. EXPORTS (WORD .DOC, PRINT / PDF, JSON SAVE / LOAD, RESET)
+    // =========================================================================
+    function exportWordDoc() {
+      const bodyHTML = buildOfficialDocumentHTML();
+      const wordHTML = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>JJF Frozen Foods — Official DOLE DO 252-25 OSH Program</title>
+          <style>
+            @page { size: A4 portrait; margin: 14mm; }
+            body { font-family: Calibri, Arial, sans-serif; font-size: 10pt; color: #0f172a; line-height: 1.4; }
+            .doc-header { text-align: center; border-bottom: 2.5pt solid #0b2e4e; padding-bottom: 8pt; margin-bottom: 10pt; }
+            .doc-header h1 { font-size: 15pt; color: #0b2e4e; margin: 0; text-transform: uppercase; }
+            .doc-company { font-size: 13pt; font-weight: bold; color: #0f4c81; margin-top: 3pt; }
+            .doc-sub { font-size: 9pt; color: #475569; margin-top: 2pt; }
+            h2 { font-size: 11pt; color: #ffffff; background-color: #0b2e4e; padding: 4pt 8pt; margin: 12pt 0 6pt 0; text-transform: uppercase; }
+            h3 { font-size: 10pt; color: #0f4c81; margin: 8pt 0 4pt 0; }
+            p { margin: 0 0 6pt 0; }
+            table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0; font-size: 9pt; }
+            th { background-color: #e8f1f8; color: #0b2e4e; font-weight: bold; text-align: left; padding: 4pt 6pt; border: 1px solid #94a3b8; }
+            td { padding: 4pt 6pt; border: 1px solid #94a3b8; vertical-align: top; }
+            .box-policy { border: 1px solid #94a3b8; background-color: #f8fafc; padding: 8pt; margin: 4pt 0 8pt 0; }
+            .badge-high { background-color: #fee2e2; color: #991b1b; font-weight: bold; padding: 1pt 4pt; }
+            .badge-med { background-color: #fef3c7; color: #92400e; font-weight: bold; padding: 1pt 4pt; }
+            .badge-low { background-color: #dcfce7; color: #166534; font-weight: bold; padding: 1pt 4pt; }
+          </style>
+        </head>
+        <body>${bodyHTML}</body>
+        </html>
+      `;
+
+      downloadBlob(
+        '\uFEFF' + wordHTML,
+        'application/msword;charset=utf-8',
+        'JJF_Frozen_Foods_Official_DOLE_DO252_OSH_Program.doc'
+      );
+      showToast('Exported Official DOLE DO 252-25 Word (.doc) file.', 'success');
+    }
+
+    function printPDF() {
+      renderLivePreview();
+      window.print();
+    }
+
+    function saveJSON() {
+      const stamp = getTodayISO();
+      downloadBlob(
+        JSON.stringify(data, null, 2),
+        'application/json;charset=utf-8',
+        `JJF_DOLE_DO252_OSH_Program_${stamp}.json`
+      );
+      showToast('Saved JSON backup.', 'success');
+    }
+
+    function loadJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !parsed.profile || !parsed.sec2 || !Array.isArray(parsed.sec2.hirac)) {
+            throw new Error('Invalid JSON structure.');
+          }
+          data = parsed;
+          saveToStorage();
+          renderNav();
+          renderActiveForm();
+          renderLivePreview();
+          showToast('Loaded OSH Program JSON successfully.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Invalid file: please select a valid DOLE DO 252-25 JSON backup.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmReset() {
+      openConfirmModal(
+        'Reset to Default Official Template?',
+        'This will clear your edits and restore the default 19-item DOLE DO 252-25 OSH Program pre-filled for JJF Frozen Foods.',
+        'Reset Default',
+        () => {
+          data = getDefaultData();
+          saveToStorage();
+          renderNav();
+          renderActiveForm();
+          renderLivePreview();
+          showToast('Restored default 19-item DOLE template.', 'info');
+        }
+      );
+    }
+
+    function downloadBlob(content, mimeType, filename) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 11. CONFIRMATION MODAL & TOASTS
+    // =========================================================================
+    function openConfirmModal(title, msg, btnText, cb) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMsg').textContent = msg;
+      document.getElementById('confirmOkBtn').textContent = btnText;
+      confirmCallback = cb;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg =
+        type === 'error'
+          ? 'bg-red-900 text-red-50 border-red-700'
+          : type === 'info'
+          ? 'bg-slate-800 text-sky-100 border-slate-700'
+          : 'bg-navy-900 text-emerald-100 border-emerald-500/40';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${bg}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHiracModal();
+        closeConfirmModal();
+      }
+    });
+
+    // =========================================================================
+    // 12. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      ui.layoutMode = window.innerWidth >= 1280 ? 'split' : 'edit';
+      applyLayoutMode();
+      renderNav();
+      renderActiveForm();
+      renderLivePreview();
+    });
+  </script>
+</body>
+</html>
